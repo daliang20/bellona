@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bellona Guide (colorblind-friendly)</title>
+<style>
+  /* Okabe-Ito accents; every state also has an icon, outline style and text, never color alone */
+  :root { --bg:#14161a; --card:#1f232a; --fg:#f2f2f2; --dim:#b8bcc4; --blue:#56B4E9; --orange:#E69F00; --yellow:#F0E442; --line:#3a404a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,Segoe UI,sans-serif; background:var(--bg); color:var(--fg); }
+  header, main { max-width:1080px; margin:auto; padding:16px; }
+  h1 { margin:.2em 0; } h2 { border-bottom:2px solid var(--line); padding-bottom:4px; margin-top:1.6em; }
+  a { color:var(--blue); }
+  nav { display:flex; gap:8px; flex-wrap:wrap; position:sticky; top:0; background:var(--bg); padding:8px 0; z-index:5; }
+  nav button, .btn { font:inherit; padding:8px 14px; border-radius:8px; border:2px solid var(--fg); background:transparent; color:var(--fg); cursor:pointer; }
+  nav button[aria-selected=true] { background:var(--fg); color:var(--bg); font-weight:700; }
+  .btn:focus-visible, nav button:focus-visible { outline:3px dashed var(--yellow); outline-offset:3px; }
+  section[hidden] { display:none; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:700px) { .two { grid-template-columns:1fr; } }
+  .four { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:10px; padding:12px; }
+  .card h3 { margin:.1em 0 .3em; }
+  .lethal { border:4px dashed var(--orange); } .safe { border:4px solid var(--blue); }
+  .pic { display:block; width:100%; border-radius:6px; background:#000 center/cover no-repeat; aspect-ratio:16/9; }
+  .pic.l { background-size:200% auto; background-position:0 50%; aspect-ratio:800/876; }
+  .pic.r { background-size:200% auto; background-position:100% 50%; aspect-ratio:800/876; }
+  .pic.fit { background-size:contain; }
+  img.full { width:100%; border-radius:6px; display:block; background:#000; }
+  .do { font-weight:700; font-size:1.08em; }
+  .key { display:inline-block; min-width:2em; text-align:center; border:2px solid var(--fg); border-radius:6px; padding:0 6px; font-weight:700; }
+  .tag { display:inline-block; font-size:.85em; padding:1px 8px; border-radius:99px; border:2px solid; margin-right:4px; white-space:nowrap; }
+  .tag.l { border-color:var(--orange); border-style:dashed; } .tag.n { border-color:var(--blue); }
+  table { border-collapse:collapse; width:100%; } td, th { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  tr.L td:first-child { border-left:6px dashed var(--orange); } tr.N td:first-child { border-left:6px solid var(--blue); }
+  .note { color:var(--dim); font-size:.92em; }
+  .stage { text-align:center; }
+  .stage .pic, .stage .big { max-width:560px; margin:auto; }
+  .big { font-size:2.4em; font-weight:800; padding:36px 10px; background:#000; border-radius:10px; }
+  .q { font-size:1.3em; font-weight:700; padding:30px 10px; background:#000; border-radius:10px; max-width:560px; margin:auto; }
+  .bar { height:14px; background:#0c0d10; border-radius:8px; overflow:hidden; margin:10px auto; max-width:560px; border:1px solid var(--line); }
+  .bar div { height:100%; width:100%; background:repeating-linear-gradient(45deg,var(--yellow) 0 10px,#a69d1c 10px 20px); }
+  .res { font-size:1.2em; font-weight:700; min-height:1.6em; }
+  .keys { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+  .keys .btn { min-width:120px; }
+  label { margin-right:12px; }
+  .btn.hit { background:var(--fg); color:var(--bg); transform:scale(.96); }
+  #kbd { position:sticky; top:52px; z-index:4; padding:8px 12px; border-radius:8px; font-weight:700; margin-bottom:8px; }
+  #kbd.on { border:2px solid var(--blue); } #kbd.off { border:3px dashed var(--orange); cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <img class="full" src="assets/new-boss-bellona-1.png" alt="Bellona key art" style="max-height:230px;object-fit:cover">
+  <h1>Bellona, the Cruel Executioner: practice guide</h1>
+  <p class="note">This guide never uses color alone. <span class="tag l">☠ LETHAL</span> items have a dashed outline and cost 1 heart. <span class="tag n">◆ normal</span> items have a solid outline and only do damage. Click any image to open it full size.</p>
+  <nav role="tablist">
+    <button role="tab" data-tab="list" aria-selected="true">1. Lethal list</button>
+    <button role="tab" data-tab="basics">2. Screen and HUD</button>
+    <button role="tab" data-tab="colors">3. Lethal by shape</button>
+    <button role="tab" data-tab="p1">4. Phase 1</button>
+    <button role="tab" data-tab="p2">5. Phase 2</button>
+    <button role="tab" data-tab="insane">6. Insane and Enrage</button>
+    <button role="tab" data-tab="drill">7. Drills</button>
+  </nav>
+</header>
+<main>
+
+<!-- ============ 1. LETHAL LIST ============ -->
+<section id="list">
+  <h2>Learn this list and you won't need color</h2>
+  <p><b>Every attack is either fully lethal or fully normal. Bellona never mixes the two</b>, and in a combo every hit matches the first. So once you recognise <i>which pattern</i> it is, you know whether it's lethal. Her pattern set is the same in both phases. Phase 2 makes some patterns stronger and adds a few.</p>
+  <table>
+    <tr><th>Pattern</th><th>Type</th><th>How to recognise it</th><th>Dodge</th></tr>
+    <tr class="N"><td><b>Teleport</b></td><td><span class="tag n">◆ no damage</span></td><td>She blinks to you when you're far away or jump very high</td><td>Nothing to dodge. This is the only skill that never does damage.</td></tr>
+    <tr class="N"><td><b>Axe swing</b></td><td><span class="tag n">◆ normal</span></td><td>She swings the axe where she stands, about 1.2s after the wind-up</td><td><b>Stand inside her body</b>, overlapping her, and you won't be hit</td></tr>
+    <tr class="N"><td><b>Axe rush</b></td><td><span class="tag n">◆ normal</span></td><td>She swings while charging toward you</td><td><b>Crouch</b></td></tr>
+    <tr class="N"><td><b>Ground waves</b></td><td><span class="tag n">◆ normal</span></td><td>She plants the axe in the ground, and 3 waves grow taller as they move out from her</td><td>Jump if you're on her. The <b>3rd wave hits full height</b>, so don't be there, not even in the air.</td></tr>
+    <tr class="L"><td><b>Entry slam</b></td><td><span class="tag l">☠ LETHAL</span></td><td>The fight's opening animation. In P1 she slams the <b>left</b> side.</td><td>P1: <b>move right</b> at the start. P2: stay away from her, since it hits 3 times.</td></tr>
+    <tr class="L"><td><b>━ ┃ ✕ slashes</b><br><span class="note">Rapturous Vanquish</span></td><td><span class="tag l">☠ LETHAL</span></td><td>A <b>━, ┃ or ✕ symbol above her head</b>. Each one is used once per set.</td><td>━ <b>crouch</b> · ┃ <b>timed dash</b> · ✕ <b>freeze, and don't even crouch</b></td></tr>
+    <tr class="L"><td><b>Teleport slash</b></td><td><span class="tag l">☠ LETHAL</span></td><td>She blinks right next to you and swings high (same motion as ━)</td><td><b>Crouch</b></td></tr>
+    <tr class="L"><td><b>Somersault</b></td><td><span class="tag l">☠ LETHAL</span></td><td>She flips, vanishes, and reappears in the air either <b>upright</b> or <b>upside down</b></td><td>Upright, above you: <b>crouch</b> · Upside down: <b>jump</b></td></tr>
+    <tr class="L"><td><b>Merciless Charge</b> (HP &lt; 50%)</td><td><span class="tag l">☠ LETHAL</span></td><td>She moves to the center, the camera locks, and <b>walls appear on 3 edges</b> of the screen</td><td>Don't touch the walls. See the Phase 1 and Phase 2 tabs.</td></tr>
+    <tr class="L"><td><b>Pinball</b> (P2)</td><td><span class="tag l">☠ LETHAL</span></td><td>A big <b>half-dome</b> appears, and she bounces around inside it</td><td>Stay inside the dome and leave the center. See the Phase 2 tab.</td></tr>
+    <tr class="L"><td><b>Everything in Insane Mode</b></td><td><span class="tag l">☠ LETHAL</span></td><td>The screen goes dark</td><td>She uses no normal attacks in Insane Mode</td></tr>
+    <tr class="L"><td><b>Enrage symbols</b></td><td><span class="tag l">☠ LETHAL</span></td><td>The screen is lit and tinted, and she runs to the symbols on the map</td><td>See the Insane and Enrage tab</td></tr>
+  </table>
+  <p class="note">Phase 2 normal attacks get extras: the axe swing also fires a tracking <b>eye-shaped orb</b> that stops and explodes, the axe rush ends with a slam, and the ground waves can also travel inward from the edges.</p>
+</section>
+
+<!-- ============ 2. SCREEN & HUD ============ -->
+<section id="basics" hidden>
+  <h2>What the screen tells you</h2>
+  <div class="two">
+    <div class="card"><a href="assets/bellona-spawn.png" target="_blank"><img class="full" src="assets/bellona-spawn.png" alt="Hard mode HUD"></a>
+      <h3>The HUD</h3><ul><li><b>Top center:</b> the timer, with your <b>hearts</b> under it (8 on Easy and Normal, 5 on Hard).</li>
+      <li><b>Far left:</b> the tall spiky bar is the <b>Insane Gauge</b>. It fills from the bottom up.</li></ul></div>
+    <div class="card"><div class="two"><img class="full" src="assets/namu-gauge.gif" alt="Gauge normal"><img class="full" src="assets/namu-gauge-insane.gif" alt="Gauge during Insane"></div>
+      <h3>Insane Gauge</h3>The gauge <b>fills by 33 per second, up to 1000</b>, so it's full in <b>about 31 seconds</b> if you take no hits. When it's full, Insane Mode starts. Hover over the bar to see the exact number. Left: normal. Right: during Insane, when it drains.
+      <table style="margin-top:8px"><tr><th>A hit lowers the gauge by</th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
+      <tr class="N"><td>◆ normal hit</td><td>80</td><td>80</td><td>160</td></tr>
+      <tr class="L"><td>☠ lethal hit</td><td>200</td><td>400</td><td>600</td></tr></table>
+      <p class="note">In a party, the drop is ½ for 2 players and ⅓ for 3.</p></div>
+    <div class="card"><a href="assets/bellona-phase-2.png" target="_blank"><img class="full" src="assets/bellona-phase-2.png" alt="Phase 2 eye frame"></a>
+      <h3>How you know it's Phase 2</h3>A <b>thick frame of big staring eyes</b> appears around every edge of the screen. Wind-ups get faster, some warnings disappear, and the ━┃✕ set must be memorised.</div>
+    <div class="card lethal"><a href="assets/bellona-insane-mode-1.png" target="_blank"><img class="full" src="assets/bellona-insane-mode-1.png" alt="Insane mode black screen"></a>
+      <h3>☠ How you know it's Insane Mode</h3>The <b>whole screen goes almost black</b>, and you can't see her or your party. Only a flash of her silhouette warns you, then the attack comes. See the Insane and Enrage tab.</div>
+  </div>
+  <h2>Hearts</h2>
+  <div class="two">
+    <div class="card"><a href="assets/bellona-death-count.png" target="_blank"><img class="full" src="assets/bellona-death-count.png" alt="Heart UI" style="max-width:260px;margin:auto"></a>
+      <ul><li>A lethal hit costs a heart but <b>no HP</b>. Because it's not a death, <b>revive skills won't trigger</b>.</li>
+      <li>Each lost heart plays a <b>short cutscene of her face</b>, and she looks more disgusted each time. That's another way to confirm a lethal hit without color.</li>
+      <li>Losing all hearts plays an execution cutscene and <b>kicks you out</b>, with no revive.</li>
+      <li>Potion cooldown is 10 seconds.</li></ul></div>
+    <div class="card"><a href="assets/bellona-entry.png" target="_blank"><img class="full" src="assets/bellona-entry.png" alt="Boss entry window"></a>
+      <h3>Practice Mode and facts</h3>The <b>bottom-left button</b> (연습모드) in the entry window is <b>Practice Mode</b>.
+      <table style="margin-top:8px"><tr><th></th><th>Easy</th><th>Normal</th><th>Hard</th></tr>
+      <tr><td>Authentic Force</td><td>400</td><td>450</td><td>550</td></tr><tr><td>Hearts</td><td>8</td><td>8</td><td>5</td></tr></table>
+      <p class="note">You need level 280 or higher and the Solatum quests ("The Truth of Solatum"), and you can bring up to 3 players. The timer starts at about 20 minutes. On Hard, you must also kill the "Ark of Solatum" for the clear to count. She's immune to slow, and Zero's Critical Bind and Shadow Rain don't stun her.</p></div>
+  </div>
+</section>
+
+<!-- ============ 3. LETHAL BY SHAPE ============ -->
+<section id="colors" hidden>
+  <h2>Lethal vs normal by SHAPE</h2>
+  <div class="two">
+    <div class="card safe"><a href="assets/kakao-border.webp" target="_blank"><div class="pic l" style="background-image:url(assets/kakao-border.webp)" role="img" aria-label="Normal: clean pillar"></div></a>
+      <h3>◆ NORMAL: clean, geometric</h3><ul><li><b>Straight, smooth edges</b>, like a neat box or column of light</li><li>A <b>thin black zigzag</b> inside</li><li>A <b>glowing puddle</b> at its base</li></ul>The label reads "getting hit doesn't matter".</div>
+    <div class="card lethal"><a href="assets/kakao-border.webp" target="_blank"><div class="pic r" style="background-image:url(assets/kakao-border.webp)" role="img" aria-label="Lethal: ragged slash"></div></a>
+      <h3>☠ LETHAL: ragged, torn</h3><ul><li><b>Torn, messy edges</b>, like ripped cloth or brush strokes</li><li><b>Thick black streaks and splatter</b></li><li>Often a <b>big crescent</b> swing</li></ul>The label reads "do NOT get hit".</div>
+    <div class="card safe"><a href="assets/bellona-purple-attack.png" target="_blank"><img class="full" src="assets/bellona-purple-attack.png" alt="Normal pillars in fight"></a><h3>◆ In a fight</h3>Tall pillars with straight sides and zigzags (the ground waves)</div>
+    <div class="card lethal"><a href="assets/bellona-red-attack.png" target="_blank"><img class="full" src="assets/bellona-red-attack.png" alt="Lethal crescent in fight"></a><h3>☠ In a fight</h3>A huge crescent with black streaks and a ragged wave along the floor</div>
+  </div>
+  <div class="card" style="margin-top:12px"><a href="assets/bellona-annihilation-1.png" target="_blank"><img class="full" src="assets/bellona-annihilation-1.png" alt="ANNIHILATION text" style="max-width:520px;margin:auto"></a>
+    <h3>Text confirmation</h3>A lethal hit shows the word <b>ANNIHILATION</b> where the damage number would be, followed by her face cutscene. A normal hit shows a regular damage number.</div>
+  <h2>Extra help</h2><ul>
+    <li><b>Best method:</b> learn the <b>Lethal list</b> (tab 1). Recognise the <i>pattern</i>, not the color.</li>
+    <li><b>On Easy</b>, lethal attack areas are drawn on the floor in red before they hit. If those markers are hard to see, rely on the pattern cues instead. Insane Mode hides them anyway.</li>
+    <li>Windows color filters: <b>Settings → Accessibility → Color filters</b>. Turn on the Win+Ctrl+C shortcut and test whether a filter helps.</li>
+  </ul>
+</section>
+
+<!-- ============ 4. PHASE 1 ============ -->
+<section id="p1" hidden>
+  <h2>Phase 1: lethal patterns</h2>
+  <div class="grid">
+    <div class="card lethal"><img class="full" src="assets/namu-entry-p1.gif" alt="Phase 1 entry">
+      <h3>☠ Entry slam</h3>The opening animation <b>can hit you</b>. Players spawn on the right and she slams the left, so <b>stay on the right</b> when the fight starts.</div>
+    <div class="card lethal"><div class="big">━ &nbsp; ┃ &nbsp; ✕</div>
+      <h3>☠ ━ ┃ ✕ slashes (one at a time in P1)</h3>
+      A symbol appears <b>above her head</b>, then she attacks. She uses all 3 symbols in random order. Your party sees the same order.<br>
+      <b>━ Horizontal:</b> hits the high area on your side → <b>crouch</b>.<br>
+      <b>┃ Vertical:</b> hits <b>where you stood 0.27s earlier</b> → <b>dash or teleport just before it lands</b>. Moving too early makes it follow you.<br>
+      <b>✕ Cross:</b> hits both sides of <b>where you stood 0.06s earlier</b> → <b>freeze completely</b>. The safe spot is tiny, so even crouching or a small step gets you hit.<br>
+      <span class="note">In P1, the hit areas are shown on the ground outside Insane Mode.</span></div>
+    <div class="card lethal"><img class="full" src="assets/namu-somersault-top.gif" alt="Upright somersault: tall vertical swing">
+      <h3>☠ Somersault: UPRIGHT, directly above you</h3>A <b>tall up-and-down swing</b>, with an <b>eye symbol</b> just under her. It hits everywhere <b>except the floor</b>. → <b>Crouch.</b><br><span class="note">The eye symbol doesn't show in Insane Mode.</span></div>
+    <div class="card lethal"><img class="full" src="assets/namu-somersault-bottom.gif" alt="Upside-down somersault: flat spinning disc">
+      <h3>☠ Somersault: UPSIDE DOWN, off to the side</h3>She hangs <b>head down</b> and spins a <b>flat disc along the floor</b>. It hits <b>the whole floor</b>. → <b>Jump</b> (a small jump is enough).</div>
+    <div class="card lethal"><h3>☠ Teleport slash</h3>She blinks <b>right next to you</b> (to your left or right) and swings high, the same motion as ━. → <b>Crouch.</b> In Insane Mode it comes slightly later.</div>
+    <div class="card lethal"><img class="full" src="assets/namu-brand.gif" alt="Brand mark over target's head" style="max-width:200px;margin:auto">
+      <h3>☠ Merciless Charge (HP &lt; 50%)</h3>She moves to the center, the camera locks, and <b>walls rise on the top, left and right edges</b>. <b>Touching a wall</b> hurts you and pulls you back to the center.<br>
+      A <b>brand (this symbol) appears over the target's head</b>. In a party it moves to a new player after each attack. She bursts out of the <b>top or left</b> wall and <b>rushes the target twice</b>. The path is shown, but only briefly in Insane Mode. Then:<br>
+      <b>From the TOP (A):</b> lightning spreads out from her. When the <b>hands beside her disappear</b>, <b>stand inside her body</b>.<br>
+      <b>From the LEFT (B):</b> the axe slams the floor. <b>Jump fully</b>, because this hit is about as tall as your character.</div>
+  </div>
+  <h2>Phase 1: normal patterns</h2>
+  <div class="grid">
+    <div class="card safe"><h3>◆ Axe swing</h3>A swing in place after 1.2s. <b>Stand overlapping her</b> and it can't hit you.</div>
+    <div class="card safe"><h3>◆ Axe rush</h3>She charges while swinging. → <b>Crouch.</b> It has a clear wind-up.</div>
+    <div class="card safe"><h3>◆ Ground waves</h3>She plants the axe, and 3 waves move outward, each taller than the last. If you're on her, jump. <b>The 3rd wave is full height</b>, so you can't jump over it. Don't stand there.</div>
+  </div>
+</section>
+
+<!-- ============ 5. PHASE 2 ============ -->
+<section id="p2" hidden>
+  <h2>Phase 2: faster, and some warnings are gone</h2>
+  <div class="grid">
+    <div class="card lethal"><img class="full" src="assets/namu-entry-p2.gif" alt="Phase 2 entry">
+      <h3>☠ Entry slam (3 hits)</h3>Stay away from her when Phase 2 starts. A <b>bind cancels it</b>. In P2 she's barefoot, and you can damage her right away.</div>
+    <div class="card lethal"><div class="big">━ ┃ ✕ → memorise</div>
+      <h3>☠ ━ ┃ ✕ slashes: memory version</h3>She shows <b>all 3 symbols first</b>, then attacks 3 times <b>1.02s apart</b>. <b>No hit areas are shown.</b> Say them out loud, for example "crouch, dash, freeze". If you forget, read her motion. Practise with Drill C.</div>
+    <div class="card lethal"><h3>☠ Somersault, then hanging drop</h3>She uses the same upright or upside-down choice as in P1. Then she <b>jumps up and hangs upside down</b> somewhere in the air, drops, and hits the <b>entire column below her</b>, and right after that the <b>area around her</b>.<br>
+      <b>Sound cue:</b> she <b>hums</b> before the first hit and <b>laughs out loud</b> before the drop.<br>→ Get out of her column, then dash in toward her when she lands.</div>
+    <div class="card lethal"><h3>☠ Pinball</h3>A big <b>half-dome</b> appears. Standing <b>outside it</b> hurts you constantly. She bounces off its walls <b>6 times, twice over</b>. <b>Each bounce starts from below the center</b>, so <b>leave the middle right away</b>. Her path flashes before each bounce. There are 5 possible paths, and the safe spots are spread evenly on the left and right.<br>
+      <b>Below 50% HP</b>, she also <b>slams down from the air</b> at the end. → Jump. Keep an eye on her HP.</div>
+    <div class="card lethal"><h3>☠ Teleport slash</h3>Same as P1, slightly faster. → <b>Crouch.</b></div>
+    <div class="card lethal"><h3>☠ Merciless Charge (3 attacks)</h3>The top <b>(A)</b> and left <b>(B)</b> versions work as in P1. New versions:<br>
+      <b>From the RIGHT (C):</b> after the slam, <b>3 tall upright rectangles</b> appear. <b>Stand inside one</b>, because everything outside them gets hit.<br>
+      <b>From the BOTTOM (D, HP &lt; 50%):</b> see the next card.</div>
+    <div class="card lethal"><a href="assets/yt-p2combo.jpg" target="_blank"><img class="full" src="assets/yt-p2combo.jpg" alt="Phase 2 below 50% combo"></a>
+      <h3>☠ Bottom charge D: the hardest one</h3>She appears on the floor and charges toward a side wall. Then she does <b>2 random attacks</b>, possibly the same one twice:<br>
+      She appears <b>BEHIND you, axe held flat ━</b> (parallel to the ground) → <b>crouch</b>.<br>
+      She appears <b>IN FRONT of you, axe raised high ↑</b> → <b>get behind her</b>.<br>
+      <span class="note">Solo tip: as soon as she appears, dodge backward and then crouch. That reliably avoids both. In a party, her target changes and it gets messy, so invincibility skills help.</span></div>
+  </div>
+  <h2>Phase 2: normal patterns (stronger versions)</h2>
+  <div class="grid">
+    <div class="card safe"><h3>◆ Axe swing and eye orb</h3>Stand inside her to avoid the swing. Then she fires an <b>eye-shaped orb</b> that follows a player, stops, and marks an area that explodes. <b>The explosion still happens if Insane Mode starts, but then you can't see it</b>, so remember where the orb stopped.</div>
+    <div class="card safe"><h3>◆ Axe rush and slam</h3>Crouch under the rush. Then she <b>slams the center</b> or <b>walks back and hits behind her</b>, and the slam knocks you back. Below 50% HP the slam covers over half the map.</div>
+    <div class="card safe"><h3>◆ Ground waves</h3>Same as P1, but she can also send them <b>from the edges inward</b> (she hits the ground with the blade instead of the handle). Below 50% HP there's one extra wave on each side.</div>
+  </div>
+</section>
+
+<!-- ============ 6. INSANE & ENRAGE ============ -->
+<section id="insane" hidden>
+  <h2>Insane Mode (dark screen)</h2>
+  <div class="two">
+    <div class="card lethal"><a href="assets/bellona-insane-mode-1.png" target="_blank"><img class="full" src="assets/bellona-insane-mode-1.png" alt="Insane"></a></div>
+    <div class="card"><ul>
+      <li>Starts when the gauge is full. Lasts <b>about 31s</b> (the gauge drains at 33/s).</li>
+      <li><b>Only lethal attacks.</b> You see a <b>flash of her silhouette</b>, then the attack. On Hard, the flash is shorter.</li>
+      <li>She takes <b>30% more damage</b> and hurts herself with each attack. That self-damage can't drop her below 1 HP, so you still have to damage her yourself.</li>
+      <li>If a lethal attack hits you, she <b>heals 1%</b>.</li>
+      <li><b>No hits for the whole Insane Mode = 1 heart back.</b></li>
+      <li>If you <b>bind</b> her, the screen <b>brightens</b>. A bind when the gauge is full and she's mid-attack starts Insane Mode right away, which also cancels that attack.</li>
+      <li>Easy mode's floor markers <b>don't show</b> in Insane Mode.</li></ul></div>
+  </div>
+  <h2>Enrage: the 4 symbols</h2>
+  <p>The <b>first attack she uses in each Insane Mode</b> leaves a symbol on the map. She leaves 1 per Insane Mode in P1 and 2 in P2, and the spot lights up briefly when it appears. <b>At 3 symbols</b>, after that Insane Mode ends, she <b>runs to each symbol and attacks</b>.<br>
+  During enrage the screen is <b>lit, not dark</b>, and the whole map is tinted. She takes 30% more damage. On Easy and Normal, <b>the next symbol she'll go to glows</b>. Order: <b>sword → staff → single axe → double axe</b>, and duplicates go in the order they were made.<br>
+  <b>Tip:</b> bind her during enrage to <b>skip</b> the current symbol.</p>
+  <div class="four">
+    <div class="card lethal"><img class="full" src="assets/namu-mark-sword.gif" alt="Sword mark"><h3>1. Sword</h3><span class="note">Outline: crossed blades with a <b>square</b> in the middle. Made by the ━┃✕ slashes.</span><p class="do">A <b>white triangle</b> safe zone appears under her. Get in, and even your toes inside count. 0.69s.</p></div>
+    <div class="card lethal"><img class="full" src="assets/namu-mark-staff.gif" alt="Staff mark"><h3>2. Staff (P2 only)</h3><span class="note">Outline: a <b>diamond with a spike</b> on top. Made by Pinball.</span><p class="do">A <b>low, long</b> safe zone appears around her. Get in and <b>crouch</b> until it ends (about 1s).</p></div>
+    <div class="card lethal"><img class="full" src="assets/namu-mark-axe1.gif" alt="Single axe mark"><h3>3. Single axe</h3><span class="note">Outline: a <b>crescent blade</b> on one side. Made by Somersault.</span><p class="do">She aims at one player. <b>Stand still until she vanishes, then run as far away as you can.</b> The blast is centered on her target. In a party, the target goes to one corner and everyone else to the other.</p></div>
+    <div class="card lethal"><img class="full" src="assets/namu-mark-axe2.gif" alt="Double axe mark"><h3>4. Double axe</h3><span class="note">Outline: a <b>round disc with an eye</b> and a spike on top. Made by Merciless Charge.</span><p class="do">Warning zones cover the whole map. A <b>hand rises</b> in each zone, and <b>1.08s later it shoots up</b>. Move into a zone whose hand has already fired.</p></div>
+  </div>
+</section>
+
+<!-- ============ 7. DRILLS ============ -->
+<section id="drill" hidden>
+  <div id="kbd" class="on" role="status">⌨ Keyboard ready</div>
+  <h2>Drill A: Lethal or normal?</h2>
+  <p>You'll see a screenshot or a pattern name. Type <span class="key">L</span> for lethal or <span class="key">N</span> for normal. The next one appears on its own.</p>
+  <div class="card stage">
+    <div id="lnPic"></div>
+    <div class="res" id="lnRes" aria-live="assertive"></div>
+    <div class="keys"><button class="btn" data-ln="L">L ☠ Lethal</button><button class="btn" data-ln="N">N ◆ Normal</button></div>
+    <p><button class="btn" id="lnNext">Next</button> &nbsp; Score: <b id="lnScore">0 / 0</b></p>
+  </div>
+
+  <h2>Drill B: React to the tell</h2>
+  <p><span class="key">Enter</span> starts the drill. Answer before the bar runs out: <span class="key">↓</span> crouch, <span class="key">↑</span> jump, <span class="key">→</span> or <span class="key">←</span> dash, <span class="key">B</span> get behind her. For <b>✕, press nothing</b>.</p>
+  <p><label>Speed <select id="speed"><option value="2500">Learning (2.5s)</option><option value="1500" selected>Normal (1.5s)</option><option value="900">Hard (0.9s)</option></select></label>
+     <label><input type="checkbox" id="showName" checked> Show the name</label></p>
+  <div class="card stage">
+    <div id="cuePic"></div>
+    <div class="res" id="cueName" aria-live="polite"></div>
+    <div class="bar" id="bar"><div></div></div>
+    <div class="res" id="result" aria-live="assertive"></div>
+    <div class="keys"><button class="btn" data-act="crouch">↓ Crouch</button><button class="btn" data-act="jump">↑ Jump</button><button class="btn" data-act="dash">→ Dash</button><button class="btn" data-act="behind">B Behind</button></div>
+    <p><button class="btn" id="startDrill">Start (Enter)</button> &nbsp; Score: <b id="score">0 / 0</b> &nbsp; Hearts: <b id="hearts">♥♥♥♥♥</b></p>
+  </div>
+
+  <h2>Drill C: Phase 2 ━┃✕ memory</h2>
+  <p><span class="key">R</span> or <span class="key">Space</span> starts a round. Three symbols flash and then disappear. Type the responses in order: <span class="key">↓</span> for ━, <span class="key">→</span> for ┃, <span class="key">S</span> (freeze) for ✕.</p>
+  <div class="card stage">
+    <div class="big" id="seqShow">&nbsp;</div>
+    <div class="res" id="seqInfo" aria-live="polite"></div>
+    <div class="res" id="seqInput"></div>
+    <div class="keys"><button class="btn" data-seq="crouch">↓ Crouch</button><button class="btn" data-seq="dash">→ Dash</button><button class="btn" data-seq="stop">S Freeze</button></div>
+    <p><label>Preview speed <select id="seqSpeed"><option value="1300">Slow</option><option value="900" selected>Normal</option><option value="550">Fast</option></select></label>
+    <button class="btn" id="startSeq">Start round (R)</button> &nbsp; Rounds cleared: <b id="seqScore">0 / 0</b></p>
+  </div>
+</section>
+
+<h2>Sources</h2>
+<p class="note">
+  <a href="https://namu.wiki/w/%EB%B2%A8%EB%A1%9C%EB%82%98(%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4%ED%86%A0%EB%A6%AC)/%EB%B3%B4%EC%8A%A4%20%EB%AA%AC%EC%8A%A4%ED%84%B0/%EA%B3%B5%EA%B2%A9%20%ED%8C%A8%ED%84%B4">NamuWiki: Bellona attack patterns</a> (last edited 2026-12-09, CC BY-NC-SA 2.0 KR; its GIFs are the files named namu-*) ·
+  <a href="https://orangemushroom.net/2026/08/28/kms-ver-1-2-418-maplestory-overdrive-the-cruel-executioner-bellona/">Orange Mushroom</a> ·
+  <a href="https://www.kakao.gg/en/games/maple/kms-bellona-boss-patterns-phase-guide">Kakao.gg</a> ·
+  <a href="https://puregege.com/news/bellona">PureGeGe</a>.
+  Timings are from the Korean (KMS) servers, so other regions may differ slightly.
+</p>
+<p class="note"><b>Image credits.</b> MapleStory and all game art are © NEXON. This is a non-commercial fan guide.
+  Files named <code>namu-*</code> come from NamuWiki under <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/kr/">CC BY-NC-SA 2.0 KR</a>.
+  <code>bellona-*</code> and <code>new-boss-bellona-1</code> come from Orange Mushroom. <code>kakao-*</code> comes from Kakao.gg. <code>yt-*</code> are PureGeGe YouTube thumbnails.
+  Every image also carries a credit line underneath it.</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+// credit line under every static image, keyed by file-name prefix
+const CREDIT = [['namu-','NamuWiki (CC BY-NC-SA 2.0 KR)'],['kakao-','Kakao.gg'],['yt-','PureGeGe (YouTube)'],['','Orange Mushroom']];
+document.querySelectorAll('main img[src^="assets/"], main .pic, header img').forEach(el => {
+  const f = (el.getAttribute('src') || el.style.backgroundImage).replace(/^.*assets\/|["')]/g, '');
+  const host = el.closest('a') || el;
+  host.insertAdjacentHTML('afterend', `<div class="note" style="font-size:.75em;text-align:right">Image: ${CREDIT.find(([p]) => f.startsWith(p))[1]} · © NEXON</div>`);
+});
+const pic =(src, cls = '', style = '') => `<div class="pic ${cls}" style="background-image:url(assets/${src});${style}"></div>`;
+const q = t => `<div class="q">${t}</div>`;
+
+// tabs
+const tabs = document.querySelectorAll('nav button');
+tabs.forEach(b => b.onclick = () => {
+  tabs.forEach(t => t.setAttribute('aria-selected', t === b));
+  document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== b.dataset.tab);
+  stopDrill(); cancelSeq(); scrollTo(0, 0);
+});
+
+// Drill A: lethal or normal (screenshots + pattern names)
+const LN = [
+  { img:pic('kakao-border.webp','l'), ans:'N', why:'Clean pillar with straight walls and a zigzag inside, so it\'s normal.' },
+  { img:pic('kakao-border.webp','r'), ans:'L', why:'Ragged, torn slash with black streaks, so it\'s lethal.' },
+  { img:pic('bellona-purple-attack.png'), ans:'N', why:'Neat pillars from the ground waves, so they\'re normal.' },
+  { img:pic('bellona-red-attack.png'), ans:'L', why:'A crescent swing and a ragged floor wave, so it\'s lethal.' },
+  { img:pic('bellona-insane-mode-1.png'), ans:'L', why:'Dark screen means Insane Mode, where everything is lethal.' },
+  { img:pic('namu-somersault-top.gif','fit'), ans:'L', why:'Somersault (upright), so it\'s lethal. Crouch.' },
+  { img:pic('namu-somersault-bottom.gif','fit'), ans:'L', why:'Somersault (upside down), so it\'s lethal. Jump.' },
+  { img:q('Axe swing in place'), ans:'N', why:'Normal. Stand inside her body to avoid it.' },
+  { img:q('Axe rush (charging while swinging)'), ans:'N', why:'Normal. Crouch.' },
+  { img:q('Ground waves (axe planted in the floor)'), ans:'N', why:'Normal. Avoid the 3rd, full-height wave.' },
+  { img:q('Eye-shaped orb that follows you and explodes'), ans:'N', why:'Normal (P2 axe swing extra). It can still explode, unseen, during Insane Mode.' },
+  { img:q('A ━ ┃ ✕ symbol over her head'), ans:'L', why:'Lethal (Rapturous Vanquish).' },
+  { img:q('She blinks next to you and swings high'), ans:'L', why:'Lethal (Teleport slash). Crouch.' },
+  { img:q('Walls rise on 3 edges of the screen'), ans:'L', why:'Lethal (Merciless Charge).' },
+  { img:q('A big half-dome appears'), ans:'L', why:'Lethal (Pinball). Stay inside the dome, away from the center.' },
+  { img:q('She teleports to you after you ran far away'), ans:'N', why:'The plain teleport does no damage at all.' },
+];
+let ln = null, lnOk = 0, lnTot = 0, lnTimer = null;
+function lnNext() { clearTimeout(lnTimer); let n; do n = LN[Math.floor(Math.random() * LN.length)]; while (n === ln && LN.length > 1); ln = n; $('lnPic').innerHTML = ln.img; $('lnRes').textContent = ''; ln.done = false; }
+function lnAnswer(a) {
+  if (!ln || ln.done) return;     // ignore presses while the answer is showing
+  ln.done = true; lnTot++; const ok = a === ln.ans; if (ok) lnOk++;
+  $('lnRes').textContent = (ok ? '✔ ' : '✖ ') + ln.why;
+  $('lnScore').textContent = `${lnOk} / ${lnTot}`;
+  lnTimer = setTimeout(lnNext, ok ? 1500 : 3000);
+}
+$('lnNext').onclick = lnNext;
+document.querySelectorAll('[data-ln]').forEach(b => b.onclick = () => lnAnswer(b.dataset.ln));
+lnNext();
+
+// Drill B: reaction
+const CUES = [
+  { name:'Somersault: UPRIGHT above you', act:'crouch', how:'Crouch ↓', img:pic('namu-somersault-top.gif','fit') },
+  { name:'Somersault: UPSIDE DOWN', act:'jump', how:'Jump ↑', img:pic('namu-somersault-bottom.gif','fit') },
+  { name:'━ symbol', act:'crouch', how:'Crouch ↓', img:'<div class="big">━━━</div>' },
+  { name:'┃ symbol', act:'dash', how:'Dash → right before it lands', img:'<div class="big">┃</div>' },
+  { name:'✕ symbol', act:'none', how:'Freeze. Press nothing, not even crouch.', img:'<div class="big">✕</div>' },
+  { name:'She blinks next to you', act:'crouch', how:'Crouch ↓ (teleport slash)', img:q('She appears right beside you, axe pulled back') },
+  { name:'Bottom charge: BEHIND you, axe flat ━', act:'crouch', how:'Crouch ↓', img:q('She appears BEHIND you, axe held flat ━') },
+  { name:'Bottom charge: IN FRONT, axe raised ↑', act:'behind', how:'Get behind her (B)', img:q('She appears IN FRONT of you, axe raised ↑') },
+  { name:'Axe rush', act:'crouch', how:'Crouch ↓', img:q('She charges at you swinging') },
+];
+let cur = null, timer = null, raf = null, hits = 0, total = 0, hearts = 5, bRunning = false;
+function stopDrill() { clearTimeout(timer); cancelAnimationFrame(raf); cur = null; bRunning = false; }
+function nextCue() {
+  if (hearts <= 0) { bRunning = false; $('result').textContent = '✖ Out of hearts. Press Enter to try again.'; return; }
+  cur = CUES[Math.floor(Math.random() * CUES.length)];
+  $('cuePic').innerHTML = cur.img;
+  $('cueName').textContent = $('showName').checked ? cur.name : '?';
+  $('result').textContent = '';
+  const dur = +$('speed').value, t0 = performance.now(), bar = $('bar').firstElementChild;
+  (function tick() { const r = 1 - (performance.now() - t0) / dur; bar.style.width = Math.max(0, r) * 100 + '%'; if (r > 0) raf = requestAnimationFrame(tick); })();
+  timer = setTimeout(() => answer('none'), dur);
+}
+function answer(act) {
+  if (!cur) return;
+  clearTimeout(timer); cancelAnimationFrame(raf);
+  total++; const ok = act === cur.act;
+  if (ok) hits++; else hearts--;
+  $('result').textContent = ok ? `✔ ${cur.how}` : `✖ ${cur.name}: ${cur.how}`;
+  $('cueName').textContent = cur.name;
+  $('score').textContent = `${hits} / ${total}`;
+  const h = Math.max(0, hearts); $('hearts').textContent = '♥'.repeat(h) + '♡'.repeat(5 - h);
+  cur = null; timer = setTimeout(nextCue, ok ? 800 : 2200);
+}
+$('startDrill').onclick = () => { stopDrill(); cancelSeq(); bRunning = true; hits = total = 0; hearts = 5; $('score').textContent = '0 / 0'; $('hearts').textContent = '♥♥♥♥♥'; nextCue(); };
+document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => answer(b.dataset.act));
+
+// Drill C: sequence
+const SEQ = [{ show:'━', act:'crouch', sym:'↓' }, { show:'┃', act:'dash', sym:'→' }, { show:'✕', act:'stop', sym:'S' }];
+let seq = [], input = [], seqOk = 0, seqTot = 0, accepting = false, seqTimers = [];
+function cancelSeq() { seqTimers.forEach(clearTimeout); seqTimers = []; accepting = false; $('seqShow').innerHTML = '&nbsp;'; }
+function startSeq() {
+  stopDrill(); cancelSeq();
+  seq = [...SEQ].sort(() => Math.random() - .5); // each symbol once, random order
+  input = []; $('seqInput').textContent = ''; $('seqInfo').textContent = '';
+  const step = +$('seqSpeed').value, at = (fn, t) => seqTimers.push(setTimeout(fn, t));
+  seq.forEach((c, i) => {
+    at(() => { $('seqShow').textContent = c.show; $('seqInfo').textContent = `Symbol ${i + 1} of 3`; }, i * step);
+    at(() => { $('seqShow').innerHTML = '&nbsp;'; }, i * step + step * 0.8);
+  });
+  at(() => { $('seqInfo').textContent = 'Now type the 3 responses in order'; accepting = true; }, 3 * step);
+}
+function seqKey(act) {
+  if (!accepting) return;
+  input.push(act);
+  $('seqInput').textContent = input.map(a => SEQ.find(s => s.act === a).sym).join('  ');
+  if (input.length < 3) return;
+  accepting = false; seqTot++;
+  const ok = input.every((a, i) => a === seq[i].act); if (ok) seqOk++;
+  $('seqInfo').textContent = ok ? '✔ All three correct' : '✖ The answer was: ' + seq.map(s => `${s.show} ${s.sym}`).join('   ');
+  $('seqScore').textContent = `${seqOk} / ${seqTot}`;
+}
+$('startSeq').onclick = startSeq;
+document.querySelectorAll('[data-seq]').forEach(b => b.onclick = () => seqKey(b.dataset.seq));
+
+// keyboard: one global handler; drills B and C never run at the same time, so arrow keys are never ambiguous
+const KEYMAP = { ArrowDown:'crouch', ArrowUp:'jump', ArrowRight:'dash', ArrowLeft:'dash', b:'behind', s:'stop' };
+function flash(btn) { if (!btn) return; btn.classList.add('hit'); setTimeout(() => btn.classList.remove('hit'), 150); }
+document.addEventListener('keydown', e => {
+  if ($('drill').hidden || e.ctrlKey || e.altKey || e.metaKey) return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, act = KEYMAP[k];
+  const handled = ['l', 'n', 'r', 'Enter', ' '].includes(k) || act;
+  if (!handled) return;
+  e.preventDefault();               // stops page scroll, select changes and focused-button double clicks
+  if (e.repeat) return;             // holding a key must not answer the next cue
+  if (k === 'l' || k === 'n') { flash(document.querySelector(`[data-ln="${k.toUpperCase()}"]`)); lnAnswer(k.toUpperCase()); return; }
+  if (k === 'Enter') { if (!cur && !bRunning) $('startDrill').click(); return; }
+  if (k === 'r' || k === ' ') { if (!accepting) startSeq(); return; }
+  if (bRunning) { if (cur && act !== 'stop') { flash(document.querySelector(`[data-act="${act}"]`)); answer(act); } return; }
+  if (accepting && ['crouch', 'dash', 'stop'].includes(act)) { flash(document.querySelector(`[data-seq="${act}"]`)); seqKey(act); }
+});
+// clicking a button or menu must not keep keyboard focus on it
+document.addEventListener('click', e => { if (e.target.closest('#drill button')) e.target.closest('button').blur(); });
+document.querySelectorAll('#drill select').forEach(s => s.addEventListener('change', () => s.blur()));
+// show whether the page has keyboard focus (keys go to the address bar or another window otherwise)
+function kbdState() { const on = document.hasFocus(); $('kbd').className = on ? 'on' : 'off'; $('kbd').textContent = on ? '⌨ Keyboard ready' : '⚠ Keys are not reaching the page. Click here first.'; }
+addEventListener('focus', kbdState); addEventListener('blur', kbdState); $('kbd').onclick = () => { focus(); kbdState(); }; kbdState();
+</script>
+</body>
+</html>
