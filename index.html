@@ -37,6 +37,11 @@
   .note { color:var(--dim); font-size:.92em; }
   .stage { text-align:center; }
   .stage .pic, .stage .big { max-width:560px; margin:auto; }
+  /* drill stages keep one fixed size, so swapping or clearing a clip never moves the buttons */
+  #seqShow { aspect-ratio:16/9; padding:0; display:grid; place-items:center; overflow:hidden; max-width:560px; margin:auto; }
+  #seqShow > .pic { width:100%; height:100%; aspect-ratio:auto; }
+  .stage img.full, .stage .insbg { aspect-ratio:16/9; object-fit:contain; max-width:560px; margin:auto; }
+  .stage .res { line-height:1.35em; height:4.05em; overflow:hidden; } /* room for 3 lines, fixed so icons from fallback fonts cannot nudge the layout */
   .big { font-size:2.4em; font-weight:800; padding:36px 10px; background:#000; border-radius:10px; }
   .bar { height:14px; background:#0c0d10; border-radius:8px; overflow:hidden; margin:10px auto; max-width:560px; border:1px solid var(--line); }
   .bar div { height:100%; width:100%; background:repeating-linear-gradient(45deg,var(--yellow) 0 10px,#a69d1c 10px 20px); }
@@ -302,12 +307,12 @@
   <h2>Drill C: Phase 2 ━┃✕ memory</h2>
   <p><span class="key">R</span> or <span class="key">Space</span> starts a round. You see her three real Phase 2 warnings, one after another (a flat bar, a tall bar or an X over her). Each plays once and then disappears. Type the responses in order: <span class="key">↓</span> for ━, <span class="key">→</span> for ┃, <span class="key">S</span> (freeze) for ✕.</p>
   <div class="card stage">
-    <div class="big" id="seqShow">&nbsp;</div>
+    <div class="big" id="seqShow"></div>
     <div class="res" id="seqInfo" aria-live="polite"></div>
     <div class="res" id="seqInput"></div>
     <div class="keys"><button class="btn" data-seq="crouch">↓ Crouch</button><button class="btn" data-seq="dash">→ Dash</button><button class="btn" data-seq="stop">S Freeze</button></div>
     <p><label><input type="checkbox" id="seqIns"> Insane version (dark, brightened)</label> <label><input type="checkbox" id="seqText"> Symbols only (no clips)</label></p>
-    <p><label>Preview speed <select id="seqSpeed"><option value="1300">Slow</option><option value="900" selected>Normal</option><option value="550">Fast</option></select></label>
+    <p><label>Preview speed <select id="seqSpeed"><option value="2000">Slow (2s each)</option><option value="1200" selected>Normal (1.2s each)</option><option value="600">Game speed (0.6s each)</option></select></label>
     <button class="btn" id="startSeq">Start round (R)</button> &nbsp; Rounds cleared: <b id="seqScore">0 / 0</b></p>
   </div>
 
@@ -462,9 +467,9 @@ document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => answer(b.
 
 // Drill C: sequence
 const SEQ = [{ show:'━', act:'crouch', sym:'↓', clip:'h' }, { show:'┃', act:'dash', sym:'→', clip:'v' }, { show:'✕', act:'stop', sym:'S', clip:'x' }];
-const seqClip = c => `<img class="full ${$('seqIns').checked ? 'dark' : 'spr'}" style="max-width:560px;margin:auto" src="assets/naver-p2-${c.clip}${$('seqIns').checked ? '-i' : ''}.gif?r=${Date.now()}" alt="Slash warning">`;
+const seqClip = c => $('seqIns').checked ? pic(`naver-p2-${c.clip}-i.gif?r=${Date.now()}`, 'fit') : pic(`naver-p2-${c.clip}.gif?r=${Date.now()}`, 'fit spr');
 let seq = [], input = [], seqOk = 0, seqTot = 0, accepting = false, seqTimers = [];
-function cancelSeq() { seqTimers.forEach(clearTimeout); seqTimers = []; accepting = false; $('seqShow').innerHTML = '&nbsp;'; }
+function cancelSeq() { seqTimers.forEach(clearTimeout); seqTimers = []; accepting = false; $('seqShow').innerHTML = ''; }
 function startSeq() {
   stopDrill(); cancelSeq();
   seq = [...SEQ].sort(() => Math.random() - .5); // each symbol once, random order
@@ -472,7 +477,7 @@ function startSeq() {
   const step = +$('seqSpeed').value, at = (fn, t) => seqTimers.push(setTimeout(fn, t));
   seq.forEach((c, i) => {
     at(() => { $('seqShow').innerHTML = $('seqText').checked ? c.show : seqClip(c); $('seqInfo').textContent = `Symbol ${i + 1} of 3`; }, i * step);
-    at(() => { $('seqShow').innerHTML = '&nbsp;'; }, i * step + step * 0.8);
+    at(() => { $('seqShow').innerHTML = ''; }, (i + 1) * step - 150); // short blank so each new warning stands out
   });
   at(() => { $('seqInfo').textContent = 'Now type the 3 responses in order'; accepting = true; }, 3 * step);
 }
