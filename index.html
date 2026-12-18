@@ -53,6 +53,7 @@
   .sprites { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:6px; text-align:center; font-size:.9em; }
   .sprites img { width:100%; aspect-ratio:4/3; object-fit:contain; border-radius:6px; background:#d9d9d9; }
   svg.pin { width:100%; max-width:560px; display:block; margin:auto; background:#0c0d10; border-radius:8px; }
+  .sprites img.dark { background:#000; }
   .pins { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; }
 </style>
 </head>
@@ -164,7 +165,7 @@
       <div class="sprites"><div><img class="spr" src="assets/naver-rv-h.gif" alt="Horizontal slash" loading="lazy">━ crouch</div><div><img class="spr" src="assets/naver-rv-v.gif" alt="Vertical slash" loading="lazy">┃ timed dash</div><div><img class="spr" src="assets/naver-rv-x.gif" alt="Cross slash" loading="lazy">✕ freeze</div></div>
       <span class="note">The grey shape at the start of each clip is the warning area. Watch its <b>shape</b>: a flat bar, a tall bar or an X.</span></div>
     <div class="card lethal"><img class="full spr" src="assets/naver-somersault-poses.gif" alt="Somersault spins: upright on the left, flat on the right" loading="lazy">
-      <h3>☠ Somersault: read the spin before she lands</h3>Left: she spins in a <b>tall, upright oval</b> → the top attack → <b>crouch</b>.<br>Right: she spins in a <b>wide, flat oval</b> → the floor attack → <b>jump</b> (40px is enough).</div>
+      <h3>☠ Somersault: read the spin before she lands</h3>Left: she spins in a <b>tall, upright oval</b> → the top attack → <b>crouch</b>.<br>Right: she spins in a <b>wide, flat oval</b> → the floor attack → <b>jump</b> (40px is enough).<br><span class="note">In Insane Mode you only see a glow. See <b>Insane somersault: up or down?</b> in tab 6.</span></div>
     <div class="card lethal"><img class="full" src="assets/namu-somersault-top.gif" alt="Upright somersault: tall vertical swing">
       <h3>☠ Somersault: UPRIGHT, directly above you</h3>A <b>tall up-and-down swing</b>, with an <b>eye symbol</b> just under her. It hits everywhere <b>except the floor</b>. → <b>Crouch.</b><br><span class="note">The eye symbol doesn't show in Insane Mode.</span></div>
     <div class="card lethal"><img class="full" src="assets/namu-somersault-bottom.gif" alt="Upside-down somersault: flat spinning disc">
@@ -235,6 +236,16 @@
       <li>Easy mode's floor markers <b>don't show</b> in Insane Mode. On Hard, warnings in Insane Mode appear up to <b>0.12s late</b>.</li>
       <li>If the gauge fills while she's mid-attack, Insane Mode starts after that attack finishes. Ending works the same way.</li></ul></div>
   </div>
+  <h2 id="insSS">Insane somersault: up or down?</h2>
+  <p>In Insane Mode she flips, vanishes and sparkles, and that part looks <b>the same for both versions</b>. Don't react yet. About <b>0.7s before the hit</b> she reappears inside a ring with one <b>bright streak</b>. Read the streak:</p>
+  <div class="two">
+    <div class="card lethal"><h3>↓ CROUCH: the streak cuts <u>through her</u></h3>A <b>steep, diagonal streak through her body</b> ( ／ ), with the ring <b>standing up</b> around her. It's the top attack: the whole screen gets hit except the floor.</div>
+    <div class="card lethal"><h3>↑ JUMP: the streak lies <u>under her</u></h3>A <b>flat streak along the bottom</b>, under her feet ( ＿ ), with the ring <b>lying flatter</b>. It's the floor attack: a wave along the floor (jump 40px).</div>
+  </div>
+  <p><label><input type="checkbox" id="boost" checked> <b>Brighten:</b> show every glow as white (colorblind boost). Red on black is the hardest case for red-green colorblindness.</label></p>
+  <div id="insFrames"></div>
+  <p class="note">The times count from when the streak appears. These clips come from Phase 1. In Phase 2 she adds the hanging drop afterwards (see tab 5). In a real fight, she may face the other way, so the image can be mirrored. You can practise this in Drill B by choosing "Insane somersault only".</p>
+
   <h2>Enrage: the 4 symbols</h2>
   <p>The <b>first attack she uses in each Insane Mode</b> leaves a symbol on the map. She leaves 1 per Insane Mode in P1 and 2 in P2, and the spot lights up briefly when it appears. <b>At 3 symbols</b>, after that Insane Mode ends, she <b>runs to each symbol and attacks</b>.<br>
   During enrage the screen is <b>lit, not dark</b>, and the whole map is tinted. She takes 30% more damage. On Easy and Normal, <b>the next symbol she'll go to glows</b>. Order: <b>sword → staff → single axe → double axe</b>, and duplicates go in the order they were made.<br>
@@ -262,7 +273,10 @@
   <h2>Drill B: React to the tell</h2>
   <p><span class="key">Enter</span> starts the drill. The clips are the real wind-ups, so react to her <b>pose and the warning shape</b> before the hit. Answer before the bar runs out: <span class="key">↓</span> crouch, <span class="key">↑</span> jump, <span class="key">→</span> or <span class="key">←</span> dash, <span class="key">B</span> get behind or inside her. For <b>✕, press nothing</b>.</p>
   <p><label>Speed <select id="speed"><option value="2500">Learning (2.5s)</option><option value="1500" selected>Normal (1.5s)</option><option value="900">Hard (0.9s)</option></select></label>
-     <label><input type="checkbox" id="showName" checked> Show the name</label></p>
+     <label><input type="checkbox" id="showName" checked> Show the name</label>
+     <label>Clips <select id="pool"><option value="all">All tells</option><option value="ins">Insane somersault only (up or down)</option></select></label>
+     <label><input type="checkbox" id="boostDrill" checked> Brighten Insane clips</label></p>
+  <p class="note">The Insane clips stop just before the hit, and the bar runs out at the moment of impact. On Learning you get 0.6s extra, and on Hard 0.36s less.</p>
   <div class="card stage">
     <div id="cuePic"></div>
     <div class="res" id="cueName" aria-live="polite"></div>
@@ -383,15 +397,30 @@ const CUES = [
   { name:'Charge A: axe across over her head', act:'behind', how:'Get inside her body (B)', img:SP('naver-charge-a.gif') },
   { name:'Axe rush (normal)', act:'crouch', how:'Crouch ↓', img:SP('naver-axe-rush.gif') },
 ];
+// Insane somersault frames (tab 6)
+const INS = { up:{ head:'↓ CROUCH: streak through her', at:[0, .33, .57, .69] }, down:{ head:'↑ JUMP: streak under her', at:[0, .36, .6, .84] } };
+const STEPS = ['tell', 'clear', 'last', 'hit'], STEP_TXT = ['the streak appears', 'clearest view', 'last moment to press', 'IMPACT'];
+const insImg = (d, step, boosted) => `assets/naver-ins-${d}-${step}${boosted ? '-boost' : ''}.${step === 'clip' ? 'gif' : 'png'}`;
+function drawInsFrames() {
+  $('insFrames').innerHTML = Object.entries(INS).map(([d, v]) => `<h3>${v.head}</h3><div class="sprites">` +
+    STEPS.map((st, i) => `<div><img class="dark" src="${insImg(d, st, $('boost').checked)}" alt="${d} ${st}" loading="lazy">+${v.at[i].toFixed(2)}s · ${STEP_TXT[i]}</div>`).join('') + '</div>').join('');
+}
+$('boost').onchange = drawInsFrames; drawInsFrames();
+[['up', 'crouch', 'Crouch ↓ (the streak went through her)', 1440], ['down', 'jump', 'Jump ↑ (the streak was under her)', 1560]].forEach(([d, act, how, at]) => CUES.push({
+  ins:true, at, name:'Insane somersault', act, how,
+  img:() => `<img class="full dark" src="${insImg(d, 'clip', $('boostDrill').checked)}" alt="Insane somersault clip">`,
+  hit:() => `<img class="full dark" src="${insImg(d, 'hit', $('boostDrill').checked)}" alt="Impact">`,
+}));
 let cur = null, timer = null, raf = null, hits = 0, total = 0, hearts = 5, bRunning = false;
 function stopDrill() { clearTimeout(timer); cancelAnimationFrame(raf); cur = null; bRunning = false; }
 function nextCue() {
   if (hearts <= 0) { bRunning = false; $('result').textContent = '✖ Out of hearts. Press Enter to try again.'; return; }
-  cur = CUES[Math.floor(Math.random() * CUES.length)];
-  $('cuePic').innerHTML = cur.img.replace(/\.gif/g, '.gif?r=' + Date.now()); // restart the clip from its first frame
+  const pool = $('pool').value === 'ins' ? CUES.filter(c => c.ins) : CUES;
+  cur = pool[Math.floor(Math.random() * pool.length)];
+  $('cuePic').innerHTML = (typeof cur.img === 'function' ? cur.img() : cur.img).replace(/\.gif/g, '.gif?r=' + Date.now()); // restart the clip from its first frame
   $('cueName').textContent = $('showName').checked ? cur.name : '?';
   $('result').textContent = '';
-  const dur = +$('speed').value, t0 = performance.now(), bar = $('bar').firstElementChild;
+  const dur = cur.at ? cur.at + (+$('speed').value - 1500) * 0.6 : +$('speed').value, t0 = performance.now(), bar = $('bar').firstElementChild;
   (function tick() { const r = 1 - (performance.now() - t0) / dur; bar.style.width = Math.max(0, r) * 100 + '%'; if (r > 0) raf = requestAnimationFrame(tick); })();
   timer = setTimeout(() => answer('none'), dur);
 }
@@ -402,6 +431,7 @@ function answer(act) {
   if (ok) hits++; else hearts--;
   $('result').textContent = ok ? `✔ ${cur.how}` : `✖ ${cur.name}: ${cur.how}`;
   $('cueName').textContent = cur.name;
+  if (cur.hit) $('cuePic').innerHTML = cur.hit();
   $('score').textContent = `${hits} / ${total}`;
   const h = Math.max(0, hearts); $('hearts').textContent = '♥'.repeat(h) + '♡'.repeat(5 - h);
   cur = null; timer = setTimeout(nextCue, ok ? 800 : 2200);
@@ -524,7 +554,7 @@ document.addEventListener('keydown', e => {
 });
 // clicking a button or menu must not keep keyboard focus on it
 document.addEventListener('click', e => { if (e.target.closest('#drill button')) e.target.closest('button').blur(); });
-document.querySelectorAll('#drill select').forEach(s => s.addEventListener('change', () => s.blur()));
+document.querySelectorAll('#drill select, #drill input').forEach(s => s.addEventListener('change', () => s.blur()));
 // show whether the page has keyboard focus (keys go to the address bar or another window otherwise)
 function kbdState() { const on = document.hasFocus(); $('kbd').className = on ? 'on' : 'off'; $('kbd').textContent = on ? '⌨ Keyboard ready' : '⚠ Keys are not reaching the page. Click here first.'; }
 addEventListener('focus', kbdState); addEventListener('blur', kbdState); $('kbd').onclick = () => { focus(); kbdState(); }; kbdState();
