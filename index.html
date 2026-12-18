@@ -48,11 +48,18 @@
   #kbd { position:sticky; top:52px; z-index:4; padding:8px 12px; border-radius:8px; font-weight:700; margin-bottom:8px; }
   #kbd.on { border:2px solid var(--blue); } #kbd.off { border:3px dashed var(--orange); cursor:pointer; }
   /* game sprites are dark red on transparent, so they sit on light grey */
-  .spr, img.spr { background-color:#d9d9d9 !important; }
   .sprites { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:6px; text-align:center; font-size:.9em; }
   .sprites img { width:100%; aspect-ratio:4/3; object-fit:contain; border-radius:6px; background:#d9d9d9; }
   svg.pin { width:100%; max-width:560px; display:block; margin:auto; background:#0c0d10; border-radius:8px; }
   .sprites img.dark { background:#000; }
+  /* in-game map behind the sprites (--map is set by the "Clip background" menu) */
+  img.spr, .sprites img:not(.dark) { background:#d9d9d9 var(--map, none) center 80%/cover no-repeat; }
+  .pic.spr { background-color:#d9d9d9; background-size:contain, cover; background-position:center, center 80%; background-repeat:no-repeat; }
+  .pic.spr.l { background-size:200% auto, cover; background-position:0 50%, center 80%; }
+  .pic.spr.r { background-size:200% auto, cover; background-position:100% 50%, center 80%; }
+  /* Insane clips have black baked in: "screen" blending drops the black and shows the darkened map */
+  .insbg { background:#000 var(--mapdark, none) center 80%/cover no-repeat; border-radius:6px; overflow:hidden; }
+  .insbg img { mix-blend-mode:screen; background:transparent !important; display:block; }
   .pins { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; }
 </style>
 </head>
@@ -60,7 +67,8 @@
 <header>
   <img class="full" src="assets/new-boss-bellona-1.png" alt="Bellona key art" style="max-height:230px;object-fit:cover">
   <h1>Bellona, the Cruel Executioner: practice guide</h1>
-  <p class="note">This guide never uses color alone. <span class="tag l">☠ LETHAL</span> items have a dashed outline and cost 1 heart. <span class="tag n">◆ normal</span> items have a solid outline and only do damage. Click any image to open it full size.</p>
+  <p class="note">This guide never uses color alone. <span class="tag l">☠ LETHAL</span> items have a dashed outline and cost 1 heart. <span class="tag n">◆ normal</span> items have a solid outline and only do damage. Click any image to open it full size.
+    <label>Clip background: <select id="bgSel"><option value="p1">Phase 1 temple (in-game)</option><option value="p2">Phase 2 cursed temple (in-game)</option><option value="grey">Plain grey</option></select></label></p>
   <nav role="tablist">
     <button role="tab" data-tab="list" aria-selected="true">1. Lethal list</button>
     <button role="tab" data-tab="basics">2. Screen and HUD</button>
@@ -341,7 +349,16 @@ document.querySelectorAll('main img[src^="assets/"], main .pic, header img').for
   if (host.nextElementSibling?.classList.contains('credit')) return; // one line per sprite row
   host.insertAdjacentHTML('afterend', `<div class="note credit" style="font-size:.75em;text-align:right">Image: ${CREDIT.find(([p]) => f.startsWith(p))[1]} · © NEXON</div>`);
 });
-const pic =(src, cls = '', style = '') => `<div class="pic ${cls}" style="background-image:url(assets/${src});${style}"></div>`;
+const pic =(src, cls = '', style = '') => `<div class="pic ${cls}" style="background-image:url(assets/${src})${cls.includes('spr') ? ', var(--map, none)' : ''};${style}"></div>`;
+// clip background: the in-game map (normal or darkened for Insane), remembered between visits
+function setBg(v) {
+  const r = document.documentElement.style, map = v === 'grey' ? 'none' : `url(assets/naver-map-${v}.jpg)`;
+  r.setProperty('--map', map); r.setProperty('--mapdark', v === 'grey' ? 'none' : `url(assets/naver-map-${v}-dark.jpg)`);
+  $('bgSel').value = v; localStorage.bellonaBg = v;
+}
+$('bgSel').onchange = e => { setBg(e.target.value); e.target.blur(); };
+setBg(localStorage.bellonaBg || 'p1');
+const insWrap = (html, boosted) => boosted ? html : `<div class="insbg">${html}</div>`;
 
 // tabs
 const tabs = document.querySelectorAll('nav button');
@@ -387,10 +404,10 @@ document.querySelectorAll('[data-ln]').forEach(b => b.onclick = () => lnAnswer(b
 lnNext();
 
 // Drill B: reaction
-const SP = (f, cls = 'fit') => pic(f, cls + ' spr'), HALF = 'aspect-ratio:371/473';
+const SP = (f, cls = 'fit') => pic(f, cls + ' spr');
 const CUES = [
-  { name:'Somersault: spinning in a TALL, upright oval', act:'crouch', how:'Crouch ↓ (top attack)', img:pic('naver-somersault-poses.gif', 'l spr', HALF) },
-  { name:'Somersault: spinning in a WIDE, flat oval', act:'jump', how:'Jump ↑ (floor attack)', img:pic('naver-somersault-poses.gif', 'r spr', HALF) },
+  { name:'Somersault', at:2220, act:'crouch', how:'Crouch ↓ (she reappeared spinning in a tall, upright oval: top attack)', img:SP('naver-somersault-up.gif') },
+  { name:'Somersault', at:2340, act:'jump', how:'Jump ↑ (she reappeared spinning in a wide, flat oval: floor attack)', img:SP('naver-somersault-down.gif') },
   { name:'━ flat bar', act:'crouch', how:'Crouch ↓', img:SP('naver-rv-h.gif') },
   { name:'┃ tall bar', act:'dash', how:'Dash → right before it lands', img:SP('naver-rv-v.gif') },
   { name:'✕ cross', act:'none', how:'Freeze. Press nothing, not even crouch.', img:SP('naver-rv-x.gif') },
@@ -407,13 +424,13 @@ const STEPS = ['glint', 'tell', 'clear', 'last', 'hit'], STEP_TXT = ['glint: loo
 const insImg = (d, step, boosted) => `assets/naver-ins-${d}-${step}${boosted ? '-boost' : ''}.${step === 'clip' ? 'gif' : 'png'}`;
 function drawInsFrames() {
   $('insFrames').innerHTML = Object.entries(INS).map(([d, v]) => `<h3>${v.head}</h3><div class="sprites">` +
-    STEPS.map((st, i) => `<div><img class="dark" src="${insImg(d, st, $('boost').checked)}" alt="${d} ${st}" loading="lazy">${v.at[i] ? v.at[i].toFixed(2) + 's before' : 'Hit'} · ${STEP_TXT[i]}</div>`).join('') + '</div>').join('');
+    STEPS.map((st, i) => `<div>${insWrap(`<img class="dark" src="${insImg(d, st, $('boost').checked)}" alt="${d} ${st}" loading="lazy">`, $('boost').checked)}${v.at[i] ? v.at[i].toFixed(2) + 's before' : 'Hit'} · ${STEP_TXT[i]}</div>`).join('') + '</div>').join('');
 }
 $('boost').onchange = drawInsFrames; drawInsFrames();
 [['up', 'crouch', 'Crouch ↓ (round swirl at the glint, streak through her)', 2340], ['down', 'jump', 'Jump ↑ (upside down at the glint, streak under her)', 2460]].forEach(([d, act, how, at]) => CUES.push({
   ins:true, at, name:'Insane somersault', act, how,
-  img:() => `<img class="full dark" src="${insImg(d, 'clip', $('boostDrill').checked)}" alt="Insane somersault clip">`,
-  hit:() => `<img class="full dark" src="${insImg(d, 'hit', $('boostDrill').checked)}" alt="Impact">`,
+  img:() => insWrap(`<img class="full dark" src="${insImg(d, 'clip', $('boostDrill').checked)}" alt="Insane somersault clip">`, $('boostDrill').checked),
+  hit:() => insWrap(`<img class="full dark" src="${insImg(d, 'hit', $('boostDrill').checked)}" alt="Impact">`, $('boostDrill').checked),
 }));
 let cur = null, timer = null, raf = null, hits = 0, total = 0, hearts = 5, bRunning = false;
 function stopDrill() { clearTimeout(timer); cancelAnimationFrame(raf); cur = null; bRunning = false; }
