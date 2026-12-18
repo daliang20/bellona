@@ -38,7 +38,6 @@
   .stage { text-align:center; }
   .stage .pic, .stage .big { max-width:560px; margin:auto; }
   .big { font-size:2.4em; font-weight:800; padding:36px 10px; background:#000; border-radius:10px; }
-  .q { font-size:1.3em; font-weight:700; padding:30px 10px; background:#000; border-radius:10px; max-width:560px; margin:auto; }
   .bar { height:14px; background:#0c0d10; border-radius:8px; overflow:hidden; margin:10px auto; max-width:560px; border:1px solid var(--line); }
   .bar div { height:100%; width:100%; background:repeating-linear-gradient(45deg,var(--yellow) 0 10px,#a69d1c 10px 20px); }
   .res { font-size:1.2em; font-weight:700; min-height:1.6em; }
@@ -237,14 +236,20 @@
       <li>If the gauge fills while she's mid-attack, Insane Mode starts after that attack finishes. Ending works the same way.</li></ul></div>
   </div>
   <h2 id="insSS">Insane somersault: up or down?</h2>
-  <p>In Insane Mode she flips, vanishes and sparkles, and that part looks <b>the same for both versions</b>. Don't react yet. About <b>0.7s before the hit</b> she reappears inside a ring with one <b>bright streak</b>. Read the streak:</p>
+  <p>In Insane Mode she flips and vanishes, and that part looks <b>the same for both versions</b>. After that you get <b>two chances</b> to read her:</p>
+  <div class="two">
+    <div class="card"><h3>1st chance: the glint, ~2s before the hit</h3>A <b>bright crescent glint</b> flashes on one side, and a ring of sparkles spreads out. The glint itself is the same both ways. Treat it as <b>"look at the middle now"</b>. For about 0.1s you can see her body inside the ring:<br>
+      <b>↓ Crouch:</b> a <b>round, sideways swirl</b> with nothing hanging below the ring.<br>
+      <b>↑ Jump:</b> she's <b>upside down</b>. A tall, pale shape runs through the middle, and her <b>hair hangs down below the ring</b>.</div>
+    <div class="card"><h3>2nd chance: the streak, ~0.7s before the hit</h3>If you missed the glint, she reappears inside a ring with one <b>bright streak</b>. The streak's shape is the easier read:</div>
+  </div>
   <div class="two">
     <div class="card lethal"><h3>↓ CROUCH: the streak cuts <u>through her</u></h3>A <b>steep, diagonal streak through her body</b> ( ／ ), with the ring <b>standing up</b> around her. It's the top attack: the whole screen gets hit except the floor.</div>
     <div class="card lethal"><h3>↑ JUMP: the streak lies <u>under her</u></h3>A <b>flat streak along the bottom</b>, under her feet ( ＿ ), with the ring <b>lying flatter</b>. It's the floor attack: a wave along the floor (jump 40px).</div>
   </div>
   <p><label><input type="checkbox" id="boost" checked> <b>Brighten:</b> show every glow as white (colorblind boost). Red on black is the hardest case for red-green colorblindness.</label></p>
   <div id="insFrames"></div>
-  <p class="note">The times count from when the streak appears. These clips come from Phase 1. In Phase 2 she adds the hanging drop afterwards (see tab 5). In a real fight, she may face the other way, so the image can be mirrored. You can practise this in Drill B by choosing "Insane somersault only".</p>
+  <p class="note">The times show how long before impact each frame comes. These clips come from Phase 1. In Phase 2 she adds the hanging drop afterwards (see tab 5). In a real fight, she may face the other way, so the image can be mirrored. You can practise this in Drill B by choosing "Insane somersault only".</p>
 
   <h2>Enrage: the 4 symbols</h2>
   <p>The <b>first attack she uses in each Insane Mode</b> leaves a symbol on the map. She leaves 1 per Insane Mode in P1 and 2 in P2, and the spot lights up briefly when it appears. <b>At 3 symbols</b>, after that Insane Mode ends, she <b>runs to each symbol and attacks</b>.<br>
@@ -287,12 +292,13 @@
   </div>
 
   <h2>Drill C: Phase 2 ━┃✕ memory</h2>
-  <p><span class="key">R</span> or <span class="key">Space</span> starts a round. Three symbols flash and then disappear. Type the responses in order: <span class="key">↓</span> for ━, <span class="key">→</span> for ┃, <span class="key">S</span> (freeze) for ✕.</p>
+  <p><span class="key">R</span> or <span class="key">Space</span> starts a round. You see her three real Phase 2 warnings, one after another (a flat bar, a tall bar or an X over her). Each plays once and then disappears. Type the responses in order: <span class="key">↓</span> for ━, <span class="key">→</span> for ┃, <span class="key">S</span> (freeze) for ✕.</p>
   <div class="card stage">
     <div class="big" id="seqShow">&nbsp;</div>
     <div class="res" id="seqInfo" aria-live="polite"></div>
     <div class="res" id="seqInput"></div>
     <div class="keys"><button class="btn" data-seq="crouch">↓ Crouch</button><button class="btn" data-seq="dash">→ Dash</button><button class="btn" data-seq="stop">S Freeze</button></div>
+    <p><label><input type="checkbox" id="seqIns"> Insane version (dark, brightened)</label> <label><input type="checkbox" id="seqText"> Symbols only (no clips)</label></p>
     <p><label>Preview speed <select id="seqSpeed"><option value="1300">Slow</option><option value="900" selected>Normal</option><option value="550">Fast</option></select></label>
     <button class="btn" id="startSeq">Start round (R)</button> &nbsp; Rounds cleared: <b id="seqScore">0 / 0</b></p>
   </div>
@@ -336,7 +342,6 @@ document.querySelectorAll('main img[src^="assets/"], main .pic, header img').for
   host.insertAdjacentHTML('afterend', `<div class="note credit" style="font-size:.75em;text-align:right">Image: ${CREDIT.find(([p]) => f.startsWith(p))[1]} · © NEXON</div>`);
 });
 const pic =(src, cls = '', style = '') => `<div class="pic ${cls}" style="background-image:url(assets/${src});${style}"></div>`;
-const q = t => `<div class="q">${t}</div>`;
 
 // tabs
 const tabs = document.querySelectorAll('nav button');
@@ -355,22 +360,21 @@ const LN = [
   { img:pic('bellona-insane-mode-1.png'), ans:'L', why:'Dark screen means Insane Mode, where everything is lethal.' },
   { img:pic('namu-somersault-top.gif','fit'), ans:'L', why:'Somersault (upright), so it\'s lethal. Crouch.' },
   { img:pic('namu-somersault-bottom.gif','fit'), ans:'L', why:'Somersault (upside down), so it\'s lethal. Jump.' },
-  { img:q('Axe swing in place'), ans:'N', why:'Normal. Stand inside her body to avoid it.' },
-  { img:q('Axe rush (charging while swinging)'), ans:'N', why:'Normal. Crouch.' },
-  { img:q('Ground waves (axe planted in the floor)'), ans:'N', why:'Normal. Avoid the 3rd, full-height wave.' },
-  { img:q('Eye-shaped orb that follows you and explodes'), ans:'N', why:'Normal (P2 axe swing extra). It can still explode, unseen, during Insane Mode.' },
-  { img:q('A ━ ┃ ✕ symbol over her head'), ans:'L', why:'Lethal (Rapturous Vanquish).' },
-  { img:q('She blinks next to you and swings high'), ans:'L', why:'Lethal (Teleport slash). Crouch.' },
-  { img:q('Walls rise on 3 edges of the screen'), ans:'L', why:'Lethal (Merciless Charge).' },
-  { img:q('A big half-dome appears'), ans:'L', why:'Lethal (Pinball). Stay inside the dome, away from the center.' },
-  { img:q('She teleports to you after you ran far away'), ans:'N', why:'The plain teleport does no damage at all.' },
+  { img:pic('naver-axe-swing.gif','fit spr'), ans:'N', why:'Axe swing in place, so it\'s normal. Stand inside her body to avoid it.' },
+  { img:pic('naver-waves.gif','fit spr'), ans:'N', why:'Ground waves, so they\'re normal. Avoid the 3rd, full-height wave.' },
+  { img:pic('naver-eye-orb.gif','fit spr'), ans:'N', why:'Eye-shaped orb (P2 axe swing extra), so it\'s normal. It can still explode, unseen, during Insane Mode.' },
+  { img:pic('naver-rv-h.gif','fit spr'), ans:'L', why:'━ slash (Rapturous Vanquish), so it\'s lethal. Crouch.' },
+  { img:pic('naver-rv-v.gif','fit spr'), ans:'L', why:'┃ slash (Rapturous Vanquish), so it\'s lethal. Timed dash.' },
+  { img:pic('naver-charge-walls.gif','fit spr'), ans:'L', why:'Walls of souls along the edges (Merciless Charge), so it\'s lethal.' },
+  { img:pic('naver-pinball.gif','fit spr'), ans:'L', why:'The half-dome (Pinball), so it\'s lethal. Stay inside it, away from the center.' },
+  { img:pic('naver-teleport.gif','fit spr'), ans:'N', why:'The plain teleport does no damage at all.' },
   { img:pic('naver-axe-rush.gif','fit spr'), ans:'N', why:'Axe rush, so it\'s normal. Crouch.' },
   { img:pic('naver-tp-slash.gif','fit spr'), ans:'L', why:'Teleport slash, so it\'s lethal. Crouch.' },
   { img:pic('naver-charge-c.gif','fit spr'), ans:'L', why:'Merciless Charge pose (C, glowing eye), so it\'s lethal.' },
   { img:pic('naver-rv-x.gif','fit spr'), ans:'L', why:'✕ slash, so it\'s lethal. Freeze.' },
 ];
 let ln = null, lnOk = 0, lnTot = 0, lnTimer = null;
-function lnNext() { clearTimeout(lnTimer); let n; do n = LN[Math.floor(Math.random() * LN.length)]; while (n === ln && LN.length > 1); ln = n; $('lnPic').innerHTML = ln.img; $('lnRes').textContent = ''; ln.done = false; }
+function lnNext() { clearTimeout(lnTimer); let n; do n = LN[Math.floor(Math.random() * LN.length)]; while (n === ln && LN.length > 1); ln = n; $('lnPic').innerHTML = ln.img.replace(/\.gif/g, '.gif?r=' + Date.now()); $('lnRes').textContent = ''; ln.done = false; }
 function lnAnswer(a) {
   if (!ln || ln.done) return;     // ignore presses while the answer is showing
   ln.done = true; lnTot++; const ok = a === ln.ans; if (ok) lnOk++;
@@ -398,15 +402,15 @@ const CUES = [
   { name:'Axe rush (normal)', act:'crouch', how:'Crouch ↓', img:SP('naver-axe-rush.gif') },
 ];
 // Insane somersault frames (tab 6)
-const INS = { up:{ head:'↓ CROUCH: streak through her', at:[0, .33, .57, .69] }, down:{ head:'↑ JUMP: streak under her', at:[0, .36, .6, .84] } };
-const STEPS = ['tell', 'clear', 'last', 'hit'], STEP_TXT = ['the streak appears', 'clearest view', 'last moment to press', 'IMPACT'];
+const INS = { up:{ head:'↓ CROUCH: round swirl, then the streak goes through her', at:[1.98, .69, .36, .12, 0] }, down:{ head:'↑ JUMP: upside down with hair hanging, then the streak goes under her', at:[2.10, .84, .48, .24, 0] } };
+const STEPS = ['glint', 'tell', 'clear', 'last', 'hit'], STEP_TXT = ['glint: look at the middle', 'the streak appears', 'clearest streak', 'last moment to press', 'IMPACT'];
 const insImg = (d, step, boosted) => `assets/naver-ins-${d}-${step}${boosted ? '-boost' : ''}.${step === 'clip' ? 'gif' : 'png'}`;
 function drawInsFrames() {
   $('insFrames').innerHTML = Object.entries(INS).map(([d, v]) => `<h3>${v.head}</h3><div class="sprites">` +
-    STEPS.map((st, i) => `<div><img class="dark" src="${insImg(d, st, $('boost').checked)}" alt="${d} ${st}" loading="lazy">+${v.at[i].toFixed(2)}s · ${STEP_TXT[i]}</div>`).join('') + '</div>').join('');
+    STEPS.map((st, i) => `<div><img class="dark" src="${insImg(d, st, $('boost').checked)}" alt="${d} ${st}" loading="lazy">${v.at[i] ? v.at[i].toFixed(2) + 's before' : 'Hit'} · ${STEP_TXT[i]}</div>`).join('') + '</div>').join('');
 }
 $('boost').onchange = drawInsFrames; drawInsFrames();
-[['up', 'crouch', 'Crouch ↓ (the streak went through her)', 1440], ['down', 'jump', 'Jump ↑ (the streak was under her)', 1560]].forEach(([d, act, how, at]) => CUES.push({
+[['up', 'crouch', 'Crouch ↓ (round swirl at the glint, streak through her)', 2340], ['down', 'jump', 'Jump ↑ (upside down at the glint, streak under her)', 2460]].forEach(([d, act, how, at]) => CUES.push({
   ins:true, at, name:'Insane somersault', act, how,
   img:() => `<img class="full dark" src="${insImg(d, 'clip', $('boostDrill').checked)}" alt="Insane somersault clip">`,
   hit:() => `<img class="full dark" src="${insImg(d, 'hit', $('boostDrill').checked)}" alt="Impact">`,
@@ -440,7 +444,8 @@ $('startDrill').onclick = () => { stopDrill(); cancelSeq(); bRunning = true; hit
 document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => answer(b.dataset.act));
 
 // Drill C: sequence
-const SEQ = [{ show:'━', act:'crouch', sym:'↓' }, { show:'┃', act:'dash', sym:'→' }, { show:'✕', act:'stop', sym:'S' }];
+const SEQ = [{ show:'━', act:'crouch', sym:'↓', clip:'h' }, { show:'┃', act:'dash', sym:'→', clip:'v' }, { show:'✕', act:'stop', sym:'S', clip:'x' }];
+const seqClip = c => `<img class="full ${$('seqIns').checked ? 'dark' : 'spr'}" style="max-width:560px;margin:auto" src="assets/naver-p2-${c.clip}${$('seqIns').checked ? '-i' : ''}.gif?r=${Date.now()}" alt="Slash warning">`;
 let seq = [], input = [], seqOk = 0, seqTot = 0, accepting = false, seqTimers = [];
 function cancelSeq() { seqTimers.forEach(clearTimeout); seqTimers = []; accepting = false; $('seqShow').innerHTML = '&nbsp;'; }
 function startSeq() {
@@ -449,7 +454,7 @@ function startSeq() {
   input = []; $('seqInput').textContent = ''; $('seqInfo').textContent = '';
   const step = +$('seqSpeed').value, at = (fn, t) => seqTimers.push(setTimeout(fn, t));
   seq.forEach((c, i) => {
-    at(() => { $('seqShow').textContent = c.show; $('seqInfo').textContent = `Symbol ${i + 1} of 3`; }, i * step);
+    at(() => { $('seqShow').innerHTML = $('seqText').checked ? c.show : seqClip(c); $('seqInfo').textContent = `Symbol ${i + 1} of 3`; }, i * step);
     at(() => { $('seqShow').innerHTML = '&nbsp;'; }, i * step + step * 0.8);
   });
   at(() => { $('seqInfo').textContent = 'Now type the 3 responses in order'; accepting = true; }, 3 * step);
