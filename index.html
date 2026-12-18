@@ -48,6 +48,12 @@
   .btn.hit { background:var(--fg); color:var(--bg); transform:scale(.96); }
   #kbd { position:sticky; top:52px; z-index:4; padding:8px 12px; border-radius:8px; font-weight:700; margin-bottom:8px; }
   #kbd.on { border:2px solid var(--blue); } #kbd.off { border:3px dashed var(--orange); cursor:pointer; }
+  /* game sprites are dark red on transparent, so they sit on light grey */
+  .spr, img.spr { background-color:#d9d9d9 !important; }
+  .sprites { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:6px; text-align:center; font-size:.9em; }
+  .sprites img { width:100%; aspect-ratio:4/3; object-fit:contain; border-radius:6px; background:#d9d9d9; }
+  svg.pin { width:100%; max-width:560px; display:block; margin:auto; background:#0c0d10; border-radius:8px; }
+  .pins { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; }
 </style>
 </head>
 <body>
@@ -154,7 +160,11 @@
       <b>━ Horizontal:</b> hits the high area on your side → <b>crouch</b>.<br>
       <b>┃ Vertical:</b> hits <b>where you stood 0.27s earlier</b> → <b>dash or teleport just before it lands</b>. Moving too early makes it follow you.<br>
       <b>✕ Cross:</b> hits both sides of <b>where you stood 0.06s earlier</b> → <b>freeze completely</b>. The safe spot is tiny, so even crouching or a small step gets you hit.<br>
-      <span class="note">In P1, the hit areas are shown on the ground outside Insane Mode.</span></div>
+      <span class="note">In P1, the hit areas are shown on the ground outside Insane Mode.</span>
+      <div class="sprites"><div><img class="spr" src="assets/naver-rv-h.gif" alt="Horizontal slash" loading="lazy">━ crouch</div><div><img class="spr" src="assets/naver-rv-v.gif" alt="Vertical slash" loading="lazy">┃ timed dash</div><div><img class="spr" src="assets/naver-rv-x.gif" alt="Cross slash" loading="lazy">✕ freeze</div></div>
+      <span class="note">The grey shape at the start of each clip is the warning area. Watch its <b>shape</b>: a flat bar, a tall bar or an X.</span></div>
+    <div class="card lethal"><img class="full spr" src="assets/naver-somersault-poses.gif" alt="Somersault spins: upright on the left, flat on the right" loading="lazy">
+      <h3>☠ Somersault: read the spin before she lands</h3>Left: she spins in a <b>tall, upright oval</b> → the top attack → <b>crouch</b>.<br>Right: she spins in a <b>wide, flat oval</b> → the floor attack → <b>jump</b> (40px is enough).</div>
     <div class="card lethal"><img class="full" src="assets/namu-somersault-top.gif" alt="Upright somersault: tall vertical swing">
       <h3>☠ Somersault: UPRIGHT, directly above you</h3>A <b>tall up-and-down swing</b>, with an <b>eye symbol</b> just under her. It hits everywhere <b>except the floor</b>. → <b>Crouch.</b><br><span class="note">The eye symbol doesn't show in Insane Mode.</span></div>
     <div class="card lethal"><img class="full" src="assets/namu-somersault-bottom.gif" alt="Upside-down somersault: flat spinning disc">
@@ -164,7 +174,9 @@
       <h3>☠ Merciless Charge (HP &lt; 50%)</h3>She moves to the center, the camera locks, and <b>walls rise on the top, left and right edges</b>. <b>Touching a wall</b> hurts you and pulls you back to the center.<br>
       A <b>brand (this symbol) appears over the target's head</b>. In a party it moves to a new player after each attack. She bursts out of the <b>top or left</b> wall and <b>rushes the target twice</b>. The path is shown, but only briefly in Insane Mode. Then:<br>
       <b>From the TOP (A):</b> lightning spreads out from her. When the <b>hands beside her disappear</b>, <b>stand inside her body</b>.<br>
-      <b>From the LEFT (B):</b> the axe slams the floor. <b>Jump fully</b>, because this hit is about as tall as your character.</div>
+      <b>From the LEFT (B):</b> the axe slams the floor. <b>Jump fully</b> (50px), because this hit is about as tall as your character.<br>
+      <div class="sprites"><div><img class="spr" src="assets/naver-charge-a.gif" alt="Charge A pose" loading="lazy">A: axe held <b>across</b> over her head, blades out to both sides</div><div><img class="spr" src="assets/naver-charge-b.gif" alt="Charge B pose" loading="lazy">B: axe held <b>straight up</b>, narrow, spike on top</div></div>
+      <span class="note">Her charge pose also tells you which one it is. Standing in the wall gets you hit and teleported to the center. Below 50% HP in P1 she does 2 of these, and on Hard she charges 0.12s sooner. After each one, she picks a new target.</span></div>
   </div>
   <h2>Phase 1: normal patterns</h2>
   <div class="grid">
@@ -184,16 +196,20 @@
       <h3>☠ ━ ┃ ✕ slashes: memory version</h3>She shows <b>all 3 symbols first</b>, then attacks 3 times <b>1.02s apart</b>. <b>No hit areas are shown.</b> Say them out loud, for example "crouch, dash, freeze". If you forget, read her motion. Practise with Drill C.</div>
     <div class="card lethal"><h3>☠ Somersault, then hanging drop</h3>She uses the same upright or upside-down choice as in P1. Then she <b>jumps up and hangs upside down</b> somewhere in the air, drops, and hits the <b>entire column below her</b>, and right after that the <b>area around her</b>.<br>
       <b>Sound cue:</b> she <b>hums</b> before the first hit and <b>laughs out loud</b> before the drop.<br>→ Get out of her column, then dash in toward her when she lands.</div>
-    <div class="card lethal"><h3>☠ Pinball</h3>A big <b>half-dome</b> appears. Standing <b>outside it</b> hurts you constantly. She bounces off its walls <b>6 times, twice over</b>. <b>Each bounce starts from below the center</b>, so <b>leave the middle right away</b>. Her path flashes before each bounce. There are 5 possible paths, and the safe spots are spread evenly on the left and right.<br>
-      <b>Below 50% HP</b>, she also <b>slams down from the air</b> at the end. → Jump. Keep an eye on her HP.</div>
+    <div class="card lethal"><h3>☠ Pinball</h3>A big <b>half-dome</b> appears. Standing <b>outside it</b> costs a heart. She starts at the <b>center of the floor</b> and bounces <b>5 times</b> along a random path, then does it <b>again</b> with a new random path. So <b>leave the middle right away</b>. There are <b>5 possible paths</b> (see below and Drill D).<br>
+      <b>Below 50% HP</b>, she also <b>slams the floor</b> at the end. → Jump (65px). Keep an eye on her HP.</div>
+    <div class="card lethal" style="grid-column:1/-1"><h3>☠ The 5 pinball paths</h3>Her route goes <b>1 → 6</b> from <b>S</b>, the floor center. <b>☠</b> marks where she hits the floor. <b>✔ and stripes</b> mark the floor zones she passes highest over.<div class="pins" id="pinAllPaths"></div>
+      <span class="note">Traced from 섣버's diagrams (KMS, including the September 2026 test-server change to paths 4 and 5). The safe zones are worked out from those lines. Her body is wide, so check them in Practice Mode.</span></div>
     <div class="card lethal"><h3>☠ Teleport slash</h3>Same as P1, slightly faster. → <b>Crouch.</b></div>
     <div class="card lethal"><h3>☠ Merciless Charge (3 attacks)</h3>The top <b>(A)</b> and left <b>(B)</b> versions work as in P1. New versions:<br>
-      <b>From the RIGHT (C):</b> after the slam, <b>3 tall upright rectangles</b> appear. <b>Stand inside one</b>, because everything outside them gets hit.<br>
-      <b>From the BOTTOM (D, HP &lt; 50%):</b> see the next card.</div>
+      <b>From the RIGHT (C):</b> after the slam, <b>3 tall upright rectangles</b> appear, 400px apart. <b>Stand inside one</b>, because everything outside them gets hit.<br>
+      <b>From the BOTTOM (D, HP &lt; 50%):</b> see the next card.
+      <div class="sprites"><div><img class="spr" src="assets/naver-charge-c.gif" alt="Charge C pose" loading="lazy">C: axe straight up with a <b>glowing eye</b> in the middle of the axe</div><div><img class="spr" src="assets/naver-charge-d.gif" alt="Charge D pose" loading="lazy">D: axe <b>tilted to one side</b>, big round blade beside her</div><div><img class="spr" src="assets/naver-charge-c-hit.gif" alt="Charge C rectangle" loading="lazy">C: one of the rectangles</div></div></div>
     <div class="card lethal"><a href="assets/yt-p2combo.jpg" target="_blank"><img class="full" src="assets/yt-p2combo.jpg" alt="Phase 2 below 50% combo"></a>
       <h3>☠ Bottom charge D: the hardest one</h3>She appears on the floor and charges toward a side wall. Then she does <b>2 random attacks</b>, possibly the same one twice:<br>
       She appears <b>BEHIND you, axe held flat ━</b> (parallel to the ground) → <b>crouch</b>.<br>
       She appears <b>IN FRONT of you, axe raised high ↑</b> → <b>get behind her</b>.<br>
+      <div class="sprites"><div><img class="spr" src="assets/naver-charge-d-top.gif" alt="Charge D top attack" loading="lazy">Axe <b>low and flat</b> → the swing goes over her head → <b>crouch</b></div><div><img class="spr" src="assets/naver-charge-d-front.gif" alt="Charge D front attack" loading="lazy">Axe <b>raised, round blade out front</b> → the slash goes forward → <b>get behind her</b></div></div>
       <span class="note">Solo tip: as soon as she appears, dodge backward and then crouch. That reliably avoids both. In a party, her target changes and it gets messy, so invincibility skills help.</span></div>
   </div>
   <h2>Phase 2: normal patterns (stronger versions)</h2>
@@ -216,7 +232,8 @@
       <li>If a lethal attack hits you, she <b>heals 1%</b>.</li>
       <li><b>No hits for the whole Insane Mode = 1 heart back.</b></li>
       <li>If you <b>bind</b> her, the screen <b>brightens</b>. A bind when the gauge is full and she's mid-attack starts Insane Mode right away, which also cancels that attack.</li>
-      <li>Easy mode's floor markers <b>don't show</b> in Insane Mode.</li></ul></div>
+      <li>Easy mode's floor markers <b>don't show</b> in Insane Mode. On Hard, warnings in Insane Mode appear up to <b>0.12s late</b>.</li>
+      <li>If the gauge fills while she's mid-attack, Insane Mode starts after that attack finishes. Ending works the same way.</li></ul></div>
   </div>
   <h2>Enrage: the 4 symbols</h2>
   <p>The <b>first attack she uses in each Insane Mode</b> leaves a symbol on the map. She leaves 1 per Insane Mode in P1 and 2 in P2, and the spot lights up briefly when it appears. <b>At 3 symbols</b>, after that Insane Mode ends, she <b>runs to each symbol and attacks</b>.<br>
@@ -243,7 +260,7 @@
   </div>
 
   <h2>Drill B: React to the tell</h2>
-  <p><span class="key">Enter</span> starts the drill. Answer before the bar runs out: <span class="key">↓</span> crouch, <span class="key">↑</span> jump, <span class="key">→</span> or <span class="key">←</span> dash, <span class="key">B</span> get behind her. For <b>✕, press nothing</b>.</p>
+  <p><span class="key">Enter</span> starts the drill. The clips are the real wind-ups, so react to her <b>pose and the warning shape</b> before the hit. Answer before the bar runs out: <span class="key">↓</span> crouch, <span class="key">↑</span> jump, <span class="key">→</span> or <span class="key">←</span> dash, <span class="key">B</span> get behind or inside her. For <b>✕, press nothing</b>.</p>
   <p><label>Speed <select id="speed"><option value="2500">Learning (2.5s)</option><option value="1500" selected>Normal (1.5s)</option><option value="900">Hard (0.9s)</option></select></label>
      <label><input type="checkbox" id="showName" checked> Show the name</label></p>
   <div class="card stage">
@@ -251,7 +268,7 @@
     <div class="res" id="cueName" aria-live="polite"></div>
     <div class="bar" id="bar"><div></div></div>
     <div class="res" id="result" aria-live="assertive"></div>
-    <div class="keys"><button class="btn" data-act="crouch">↓ Crouch</button><button class="btn" data-act="jump">↑ Jump</button><button class="btn" data-act="dash">→ Dash</button><button class="btn" data-act="behind">B Behind</button></div>
+    <div class="keys"><button class="btn" data-act="crouch">↓ Crouch</button><button class="btn" data-act="jump">↑ Jump</button><button class="btn" data-act="dash">→ Dash</button><button class="btn" data-act="behind">B Behind / inside</button></div>
     <p><button class="btn" id="startDrill">Start (Enter)</button> &nbsp; Score: <b id="score">0 / 0</b> &nbsp; Hearts: <b id="hearts">♥♥♥♥♥</b></p>
   </div>
 
@@ -265,6 +282,17 @@
     <p><label>Preview speed <select id="seqSpeed"><option value="1300">Slow</option><option value="900" selected>Normal</option><option value="550">Fast</option></select></label>
     <button class="btn" id="startSeq">Start round (R)</button> &nbsp; Rounds cleared: <b id="seqScore">0 / 0</b></p>
   </div>
+
+  <h2>Drill D: Pinball safe spot (P2)</h2>
+  <p><span class="key">P</span> shows a path. You see her <b>first 2 bounces</b>, numbered 1 and 2, starting from <b>S</b> at the floor center. That's enough to tell all 5 paths apart. Type the number of a safe floor zone, <span class="key">1</span> to <span class="key">7</span>. Then the whole path appears: <b>☠</b> marks where she hits the floor, and <b>✔ with stripes</b> marks the safe zones.</p>
+  <div class="card stage">
+    <div id="pinPic"></div>
+    <div class="res" id="pinRes" aria-live="assertive"></div>
+    <div class="keys" id="pinKeys"></div>
+    <p><label><input type="checkbox" id="pinAll"> Show the whole path (learning)</label>
+    <button class="btn" id="pinNext">Next path (P)</button> &nbsp; Score: <b id="pinScore">0 / 0</b></p>
+  </div>
+  <p class="note">Drill clips: 섣버's Naver blog (CC BY-NC) · © NEXON.</p>
 </section>
 
 <h2>Sources</h2>
@@ -272,23 +300,26 @@
   <a href="https://namu.wiki/w/%EB%B2%A8%EB%A1%9C%EB%82%98(%EB%A9%94%EC%9D%B4%ED%94%8C%EC%8A%A4%ED%86%A0%EB%A6%AC)/%EB%B3%B4%EC%8A%A4%20%EB%AA%AC%EC%8A%A4%ED%84%B0/%EA%B3%B5%EA%B2%A9%20%ED%8C%A8%ED%84%B4">NamuWiki: Bellona attack patterns</a> (last edited 2026-12-09, CC BY-NC-SA 2.0 KR; its GIFs are the files named namu-*) ·
   <a href="https://orangemushroom.net/2026/08/28/kms-ver-1-2-418-maplestory-overdrive-the-cruel-executioner-bellona/">Orange Mushroom</a> ·
   <a href="https://www.kakao.gg/en/games/maple/kms-bellona-boss-patterns-phase-guide">Kakao.gg</a> ·
-  <a href="https://puregege.com/news/bellona">PureGeGe</a>.
+  <a href="https://puregege.com/news/bellona">PureGeGe</a> ·
+  <a href="https://m.blog.naver.com/seotbeo/224386196348">섣버 (Naver blog), KMS 1.2.418, updated 2026-09-10</a>.
   Timings are from the Korean (KMS) servers, so other regions may differ slightly.
 </p>
 <p class="note"><b>Image credits.</b> MapleStory and all game art are © NEXON. This is a non-commercial fan guide.
   Files named <code>namu-*</code> come from NamuWiki under <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/kr/">CC BY-NC-SA 2.0 KR</a>.
   <code>bellona-*</code> and <code>new-boss-bellona-1</code> come from Orange Mushroom. <code>kakao-*</code> comes from Kakao.gg. <code>yt-*</code> are PureGeGe YouTube thumbnails.
+  <code>naver-*</code> come from <a href="https://m.blog.naver.com/seotbeo/224386196348">섣버's Naver blog, "[메이플스토리] 벨로나 패턴 정리"</a> (<a href="https://creativecommons.org/licenses/by-nc/2.0/kr/">CC BY-NC</a>). That post is also the source for the pinball paths, the charge poses and the jump heights.
   Every image also carries a credit line underneath it.</p>
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
 // credit line under every static image, keyed by file-name prefix
-const CREDIT = [['namu-','NamuWiki (CC BY-NC-SA 2.0 KR)'],['kakao-','Kakao.gg'],['yt-','PureGeGe (YouTube)'],['','Orange Mushroom']];
+const CREDIT = [['naver-','섣버, Naver blog (CC BY-NC)'],['namu-','NamuWiki (CC BY-NC-SA 2.0 KR)'],['kakao-','Kakao.gg'],['yt-','PureGeGe (YouTube)'],['','Orange Mushroom']];
 document.querySelectorAll('main img[src^="assets/"], main .pic, header img').forEach(el => {
   const f = (el.getAttribute('src') || el.style.backgroundImage).replace(/^.*assets\/|["')]/g, '');
-  const host = el.closest('a') || el;
-  host.insertAdjacentHTML('afterend', `<div class="note" style="font-size:.75em;text-align:right">Image: ${CREDIT.find(([p]) => f.startsWith(p))[1]} · © NEXON</div>`);
+  const host = el.closest('a, .sprites') || el;
+  if (host.nextElementSibling?.classList.contains('credit')) return; // one line per sprite row
+  host.insertAdjacentHTML('afterend', `<div class="note credit" style="font-size:.75em;text-align:right">Image: ${CREDIT.find(([p]) => f.startsWith(p))[1]} · © NEXON</div>`);
 });
 const pic =(src, cls = '', style = '') => `<div class="pic ${cls}" style="background-image:url(assets/${src});${style}"></div>`;
 const q = t => `<div class="q">${t}</div>`;
@@ -319,6 +350,10 @@ const LN = [
   { img:q('Walls rise on 3 edges of the screen'), ans:'L', why:'Lethal (Merciless Charge).' },
   { img:q('A big half-dome appears'), ans:'L', why:'Lethal (Pinball). Stay inside the dome, away from the center.' },
   { img:q('She teleports to you after you ran far away'), ans:'N', why:'The plain teleport does no damage at all.' },
+  { img:pic('naver-axe-rush.gif','fit spr'), ans:'N', why:'Axe rush, so it\'s normal. Crouch.' },
+  { img:pic('naver-tp-slash.gif','fit spr'), ans:'L', why:'Teleport slash, so it\'s lethal. Crouch.' },
+  { img:pic('naver-charge-c.gif','fit spr'), ans:'L', why:'Merciless Charge pose (C, glowing eye), so it\'s lethal.' },
+  { img:pic('naver-rv-x.gif','fit spr'), ans:'L', why:'✕ slash, so it\'s lethal. Freeze.' },
 ];
 let ln = null, lnOk = 0, lnTot = 0, lnTimer = null;
 function lnNext() { clearTimeout(lnTimer); let n; do n = LN[Math.floor(Math.random() * LN.length)]; while (n === ln && LN.length > 1); ln = n; $('lnPic').innerHTML = ln.img; $('lnRes').textContent = ''; ln.done = false; }
@@ -334,23 +369,26 @@ document.querySelectorAll('[data-ln]').forEach(b => b.onclick = () => lnAnswer(b
 lnNext();
 
 // Drill B: reaction
+const SP = (f, cls = 'fit') => pic(f, cls + ' spr'), HALF = 'aspect-ratio:371/473';
 const CUES = [
-  { name:'Somersault: UPRIGHT above you', act:'crouch', how:'Crouch ↓', img:pic('namu-somersault-top.gif','fit') },
-  { name:'Somersault: UPSIDE DOWN', act:'jump', how:'Jump ↑', img:pic('namu-somersault-bottom.gif','fit') },
-  { name:'━ symbol', act:'crouch', how:'Crouch ↓', img:'<div class="big">━━━</div>' },
-  { name:'┃ symbol', act:'dash', how:'Dash → right before it lands', img:'<div class="big">┃</div>' },
-  { name:'✕ symbol', act:'none', how:'Freeze. Press nothing, not even crouch.', img:'<div class="big">✕</div>' },
-  { name:'She blinks next to you', act:'crouch', how:'Crouch ↓ (teleport slash)', img:q('She appears right beside you, axe pulled back') },
-  { name:'Bottom charge: BEHIND you, axe flat ━', act:'crouch', how:'Crouch ↓', img:q('She appears BEHIND you, axe held flat ━') },
-  { name:'Bottom charge: IN FRONT, axe raised ↑', act:'behind', how:'Get behind her (B)', img:q('She appears IN FRONT of you, axe raised ↑') },
-  { name:'Axe rush', act:'crouch', how:'Crouch ↓', img:q('She charges at you swinging') },
+  { name:'Somersault: spinning in a TALL, upright oval', act:'crouch', how:'Crouch ↓ (top attack)', img:pic('naver-somersault-poses.gif', 'l spr', HALF) },
+  { name:'Somersault: spinning in a WIDE, flat oval', act:'jump', how:'Jump ↑ (floor attack)', img:pic('naver-somersault-poses.gif', 'r spr', HALF) },
+  { name:'━ flat bar', act:'crouch', how:'Crouch ↓', img:SP('naver-rv-h.gif') },
+  { name:'┃ tall bar', act:'dash', how:'Dash → right before it lands', img:SP('naver-rv-v.gif') },
+  { name:'✕ cross', act:'none', how:'Freeze. Press nothing, not even crouch.', img:SP('naver-rv-x.gif') },
+  { name:'She blinks next to you', act:'crouch', how:'Crouch ↓ (teleport slash)', img:SP('naver-tp-slash.gif') },
+  { name:'Charge D: axe low and flat', act:'crouch', how:'Crouch ↓ (the swing goes over her head)', img:SP('naver-charge-d-top.gif') },
+  { name:'Charge D: axe raised, blade out front', act:'behind', how:'Get behind her (B)', img:SP('naver-charge-d-front.gif') },
+  { name:'Charge B: axe straight up, narrow', act:'jump', how:'Jump ↑ fully over the floor slam', img:SP('naver-charge-b.gif') },
+  { name:'Charge A: axe across over her head', act:'behind', how:'Get inside her body (B)', img:SP('naver-charge-a.gif') },
+  { name:'Axe rush (normal)', act:'crouch', how:'Crouch ↓', img:SP('naver-axe-rush.gif') },
 ];
 let cur = null, timer = null, raf = null, hits = 0, total = 0, hearts = 5, bRunning = false;
 function stopDrill() { clearTimeout(timer); cancelAnimationFrame(raf); cur = null; bRunning = false; }
 function nextCue() {
   if (hearts <= 0) { bRunning = false; $('result').textContent = '✖ Out of hearts. Press Enter to try again.'; return; }
   cur = CUES[Math.floor(Math.random() * CUES.length)];
-  $('cuePic').innerHTML = cur.img;
+  $('cuePic').innerHTML = cur.img.replace(/\.gif/g, '.gif?r=' + Date.now()); // restart the clip from its first frame
   $('cueName').textContent = $('showName').checked ? cur.name : '?';
   $('result').textContent = '';
   const dur = +$('speed').value, t0 = performance.now(), bar = $('bar').firstElementChild;
@@ -399,17 +437,86 @@ function seqKey(act) {
 $('startSeq').onclick = startSeq;
 document.querySelectorAll('[data-seq]').forEach(b => b.onclick = () => seqKey(b.dataset.seq));
 
+// Drill D: pinball. Paths traced from the blog's 5 diagrams, in image pixels: floor at y=266, S = floor center.
+const S0 = [371, 266], FLOOR = 266, ZL = 230, ZN = 7, ZW = (515 - ZL) / ZN, SAFE_H = 45;
+const PATHS = [
+  [S0, [289,124], [246,266], [453,124], [507,266], [497,161], S0],
+  [S0, [371,97], [281,266], [497,161], [512,266], [453,124], [233,266]],
+  [S0, [512,184], [229,184], S0, [452,124], [289,124], S0],
+  [S0, [453,124], [500,266], [343,105], [479,266], [266,141], [304,266]],
+  [S0, [501,178], [515,266], [343,105], [419,266], [278,143], [244,266]],
+];
+// lowest height of the path above each floor zone; a zone is safe when she always passes at least SAFE_H above it
+function safeZones(pts) {
+  const out = [];
+  for (let z = 0; z < ZN; z++) {
+    let lo = Infinity;
+    for (let x = ZL + z * ZW; x <= ZL + (z + 1) * ZW; x++)
+      pts.slice(1).forEach((b, i) => {
+        const a = pts[i];
+        if (x < Math.min(a[0], b[0]) || x > Math.max(a[0], b[0])) return;
+        const y = a[0] === b[0] ? Math.max(a[1], b[1]) : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+        lo = Math.min(lo, FLOOR - y);
+      });
+    if (lo >= SAFE_H) out.push(z + 1);
+  }
+  return out;
+}
+function pinSVG(pts, shown, reveal, title) {
+  const safe = safeZones(pts);
+  let g = `<svg class="pin" viewBox="212 78 326 216" role="img" aria-label="${title}"><defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#F0E442"/></pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+    <path d="M219 266A152 172 0 0 1 523 266Z" fill="#000" stroke="#999" stroke-width="2"/>
+    <text x="216" y="92" fill="#ddd" font-size="11">${title}</text>`;
+  for (let z = 0; z < ZN; z++) {
+    const x = ZL + z * ZW, ok = reveal && safe.includes(z + 1);
+    g += `<rect x="${x}" y="270" width="${ZW}" height="20" fill="${ok ? 'url(#hatch)' : '#222'}" stroke="#999"/>
+      <text x="${x + ZW / 2}" y="284" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" stroke="#000" stroke-width="3" paint-order="stroke">${z + 1}${ok ? '✔' : ''}</text>`;
+  }
+  pts.slice(1, shown + 1).forEach((b, i) => {
+    const a = pts[i], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#fff" stroke-width="2" marker-end="url(#arr)"/>
+      <circle cx="${mx}" cy="${my}" r="7" fill="#000" stroke="#fff"/><text x="${mx}" y="${my + 4}" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">${i + 1}</text>`;
+    if (reveal && b[1] >= FLOOR) g += `<text x="${b[0]}" y="${FLOOR - 6}" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-size="17" text-anchor="middle">☠</text>`;
+  });
+  return g + `<text x="${S0[0]}" y="${FLOOR - 4}" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">S</text></svg>`;
+}
+$('pinAllPaths').innerHTML = PATHS.map((p, i) => pinSVG(p, 6, true, `Path ${i + 1}`)).join('');
+$('pinKeys').innerHTML = Array.from({ length: ZN }, (_, i) => `<button class="btn" data-pin="${i + 1}">${i + 1}</button>`).join('');
+let pin = -1, pinDone = true, pinOk = 0, pinTot = 0;
+function pinNext() {
+  stopDrill(); cancelSeq();
+  let n; do n = Math.floor(Math.random() * PATHS.length); while (n === pin);
+  pin = n; pinDone = false;
+  $('pinPic').innerHTML = pinSVG(PATHS[pin], $('pinAll').checked ? 6 : 2, false, 'Where do you stand?');
+  $('pinRes').textContent = '';
+}
+function pinAnswer(z) {
+  if (pinDone) return;
+  pinDone = true; pinTot++;
+  const safe = safeZones(PATHS[pin]), ok = safe.includes(z); if (ok) pinOk++;
+  $('pinPic').innerHTML = pinSVG(PATHS[pin], 6, true, `Path ${pin + 1}`);
+  $('pinRes').textContent = (ok ? `✔ Zone ${z} is safe.` : `✖ Zone ${z} gets hit.`) + ` Safe: ${safe.join(', ')}. Press P for the next path.`;
+  $('pinScore').textContent = `${pinOk} / ${pinTot}`;
+}
+$('pinNext').onclick = pinNext;
+document.querySelectorAll('[data-pin]').forEach(b => b.onclick = () => pinAnswer(+b.dataset.pin));
+pinNext();
+
 // keyboard: one global handler; drills B and C never run at the same time, so arrow keys are never ambiguous
 const KEYMAP = { ArrowDown:'crouch', ArrowUp:'jump', ArrowRight:'dash', ArrowLeft:'dash', b:'behind', s:'stop' };
 function flash(btn) { if (!btn) return; btn.classList.add('hit'); setTimeout(() => btn.classList.remove('hit'), 150); }
 document.addEventListener('keydown', e => {
   if ($('drill').hidden || e.ctrlKey || e.altKey || e.metaKey) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, act = KEYMAP[k];
-  const handled = ['l', 'n', 'r', 'Enter', ' '].includes(k) || act;
+  const handled = ['l', 'n', 'r', 'p', 'Enter', ' '].includes(k) || /^[1-7]$/.test(k) || act;
   if (!handled) return;
   e.preventDefault();               // stops page scroll, select changes and focused-button double clicks
   if (e.repeat) return;             // holding a key must not answer the next cue
   if (k === 'l' || k === 'n') { flash(document.querySelector(`[data-ln="${k.toUpperCase()}"]`)); lnAnswer(k.toUpperCase()); return; }
+  if (k === 'p') { flash($('pinNext')); pinNext(); return; }
+  if (/^[1-7]$/.test(k)) { flash(document.querySelector(`[data-pin="${k}"]`)); pinAnswer(+k); return; }
   if (k === 'Enter') { if (!cur && !bRunning) $('startDrill').click(); return; }
   if (k === 'r' || k === ' ') { if (!accepting) startSeq(); return; }
   if (bRunning) { if (cur && act !== 'stop') { flash(document.querySelector(`[data-act="${act}"]`)); answer(act); } return; }
